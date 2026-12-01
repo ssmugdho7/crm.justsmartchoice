@@ -67,3 +67,6 @@ $lang['dev_view_global'] = 'View (Global)';
 $lang['dev_completed_by'] = 'Completed By';
 $lang['dev_completed_required'] = 'Please select the employee who completed this repair before marking it as done.';
 $lang['dev_completion_unknown'] = 'Not recorded';
+
+$lang['dev_notification_completed'] = 'Issue “%s” completed by %s.';
+$lang['dev_completion_save_failed'] = 'Could not save completion and its notification. Please try again.';

@@ -23,7 +23,57 @@ class Development_model extends App_Model {
  public function assigned_ids($id){return array_map('intval',array_column($this->assignees($id),'staff_id'));}
  public function add_note($id,$note,$next){ $this->db->insert(db_prefix().'development_notes',['item_id'=>(int)$id,'staff_id'=>get_staff_user_id(),'note'=>$note,'next_step'=>$next,'created_at'=>date('Y-m-d H:i:s')]); $nid=$this->db->insert_id(); $this->touch($id); return $nid; }
  public function notes($id){ return $this->db->select('n.*,s.firstname,s.lastname')->from(db_prefix().'development_notes n')->join(db_prefix().'staff s','s.staffid=n.staff_id','left')->where('n.item_id',(int)$id)->order_by('n.id','DESC')->get()->result_array(); }
- public function complete($id,$done,$staff_id=null){ $data=$done?['status'=>'completed','completed_by'=>$staff_id,'completed_at'=>date('Y-m-d H:i:s')]:['status'=>'open','completed_by'=>null,'completed_at'=>null,'approved_by'=>null,'approved_at'=>null]; $data['updated_at']=date('Y-m-d H:i:s'); return $this->db->where('id',(int)$id)->update(db_prefix().'development_items',$data); }
+ public function complete($id, $done, $staff_id = null)
+ {
+     $this->db->trans_begin();
+     try {
+         $item = $this->db->query('SELECT * FROM `' . db_prefix() . 'development_items` WHERE id=? FOR UPDATE', [(int) $id])->row_array();
+         if (!$item) {
+             $this->db->trans_rollback();
+             return false;
+         }
+         if ($done && in_array($item['status'], ['completed', 'approved'], true)) {
+             $this->db->trans_commit();
+             return true;
+         }
+         $data = $done
+             ? ['status' => 'completed', 'completed_by' => $staff_id, 'completed_at' => date('Y-m-d H:i:s')]
+             : ['status' => 'open', 'completed_by' => null, 'completed_at' => null, 'approved_by' => null, 'approved_at' => null];
+         $data['updated_at'] = date('Y-m-d H:i:s');
+         if (!$this->db->where('id', (int) $id)->update(db_prefix() . 'development_items', $data)) {
+             throw new RuntimeException('Completion update failed');
+         }
+         $recipients = [];
+         if ($done) {
+             $assignments = $this->db->select('assigned_by')->where('item_id', (int) $id)->get(db_prefix() . 'development_assignees')->result_array();
+             $recipients = array_values(array_unique(array_filter(array_map('intval', array_column($assignments, 'assigned_by')), fn ($sid) => $sid > 0)));
+             if (!$recipients && !empty($item['created_by'])) $recipients = [(int) $item['created_by']];
+             $actor = (int) get_staff_user_id();
+             foreach ($recipients as $recipient) {
+                 if (!add_notification([
+                     'description' => 'dev_notification_completed',
+                     'touserid' => $recipient,
+                     'fromuserid' => $actor,
+                     'link' => 'development/view/' . (int) $id,
+                     'additional_data' => serialize([$item['title'], get_staff_full_name($actor)]),
+                 ])) {
+                     throw new RuntimeException('Completion notification failed');
+                 }
+             }
+         }
+         if ($this->db->trans_status() === false) throw new RuntimeException('Completion transaction failed');
+         $this->db->trans_commit();
+     } catch (Throwable $e) {
+         $this->db->trans_rollback();
+         log_message('error', 'Repair completion: ' . $e->getMessage());
+         return false;
+     }
+     if ($recipients && function_exists('pusher_trigger_notification')) {
+         try { pusher_trigger_notification($recipients); }
+         catch (Throwable $e) { log_message('error', 'Repair completion push: ' . $e->getMessage()); }
+     }
+     return true;
+ }
  public function approve($id){return $this->db->where('id',(int)$id)->where('status','completed')->update(db_prefix().'development_items',['status'=>'approved','approved_by'=>get_staff_user_id(),'approved_at'=>date('Y-m-d H:i:s'),'updated_at'=>date('Y-m-d H:i:s')]);}
  public function add_attachment($id,$note_id,$orig,$stored,$mime,$size){ $this->db->insert(db_prefix().'development_attachments',['item_id'=>(int)$id,'note_id'=>$note_id?:null,'uploaded_by'=>get_staff_user_id(),'original_name'=>$orig,'stored_name'=>$stored,'mime_type'=>$mime,'file_size'=>(int)$size,'created_at'=>date('Y-m-d H:i:s')]); $this->touch($id); }
  public function attachments($id){ return $this->db->select('a.*,s.firstname,s.lastname')->from(db_prefix().'development_attachments a')->join(db_prefix().'staff s','s.staffid=a.uploaded_by','left')->where('a.item_id',(int)$id)->order_by('a.id','DESC')->get()->result_array(); }

@@ -67,3 +67,6 @@ $lang['dev_view_global'] = 'Ver (global)';
 $lang['dev_completed_by'] = 'Completado por';
 $lang['dev_completed_required'] = 'Seleccione al empleado que completó esta reparación antes de marcarla como terminada.';
 $lang['dev_completion_unknown'] = 'No registrado';
+
+$lang['dev_notification_completed'] = 'La incidencia «%s» fue completada por %s.';
+$lang['dev_completion_save_failed'] = 'No se pudo guardar la finalización y su notificación. Inténtelo de nuevo.';

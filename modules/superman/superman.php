@@ -14,6 +14,8 @@ Author URI: https://justsmartchoice.com/
 define('SUPERMAN_MODULE_NAME', 'superman');
 define('SUPERMAN_VERSION', '1.2.5');
 define('SUPERMAN_PHP_COMPATIBILITY', '8.5');
+// Cache-buster for superman.css / superman.js; bump whenever the assets change.
+define('SUPERMAN_ASSET_VERSION', '1.2.5-ui2');
 
 hooks()->add_action('admin_init', 'superman_admin_init');
 hooks()->add_action('app_admin_head', 'superman_head_assets');
@@ -99,13 +101,13 @@ function superman_action_links($actions)
 
 function superman_head_assets()
 {
-    echo '<link href="' . module_dir_url(SUPERMAN_MODULE_NAME, 'assets/css/superman.css') . '?v=' . rawurlencode(SUPERMAN_VERSION) . '" rel="stylesheet" type="text/css" />';
+    echo '<link href="' . module_dir_url(SUPERMAN_MODULE_NAME, 'assets/css/superman.css') . '?v=' . rawurlencode(SUPERMAN_ASSET_VERSION) . '" rel="stylesheet" type="text/css" />';
 }
 
 function superman_footer_assets()
 {
     echo '<script>window.SUPERMAN_ADMIN_URL="' . admin_url('superman') . '"; window.SUPERMAN_CSRF_NAME="' . get_instance()->security->get_csrf_token_name() . '"; window.SUPERMAN_CSRF_HASH="' . get_instance()->security->get_csrf_hash() . '";</script>';
-    echo '<script src="' . module_dir_url(SUPERMAN_MODULE_NAME, 'assets/js/superman.js') . '?v=' . rawurlencode(SUPERMAN_VERSION) . '"></script>';
+    echo '<script src="' . module_dir_url(SUPERMAN_MODULE_NAME, 'assets/js/superman.js') . '?v=' . rawurlencode(SUPERMAN_ASSET_VERSION) . '"></script>';
 }
 
 function superman_model()

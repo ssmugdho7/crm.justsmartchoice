@@ -1,28 +1,26 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
-$supermanCurrentUri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '';
+$supermanSegment = '';
+$supermanCI = &get_instance();
+if (isset($supermanCI->uri)) {
+    $supermanSegment = strtolower((string) $supermanCI->uri->segment(3));
+}
+if ($supermanSegment === 'index') {
+    $supermanSegment = '';
+}
 $supermanNavItems = [
-    ['label' => _l('superman_control_center'), 'url' => admin_url('superman'), 'icon' => 'fa fa-bolt', 'match' => '/admin/superman'],
-    ['label' => _l('superman_merge_catalog'), 'url' => admin_url('superman/merge_fields'), 'icon' => 'fa fa-search', 'match' => '/admin/superman/merge_fields'],
-    ['label' => _l('superman_health_check'), 'url' => admin_url('superman/health'), 'icon' => 'fa fa-heartbeat', 'match' => '/admin/superman/health'],
-    ['label' => _l('superman_settings_title'), 'url' => admin_url('superman/settings'), 'icon' => 'fa fa-sliders', 'match' => '/admin/superman/settings'],
+    ['key' => '', 'label' => _l('superman_control_center'), 'url' => admin_url('superman'), 'icon' => 'fa fa-bolt'],
+    ['key' => 'merge_fields', 'label' => _l('superman_merge_catalog'), 'url' => admin_url('superman/merge_fields'), 'icon' => 'fa fa-tags'],
+    ['key' => 'health', 'label' => _l('superman_health_check'), 'url' => admin_url('superman/health'), 'icon' => 'fa fa-heartbeat'],
+    ['key' => 'settings', 'label' => _l('superman_settings_title'), 'url' => admin_url('superman/settings'), 'icon' => 'fa fa-sliders'],
 ];
 ?>
-<div class="superman-module-nav">
-    <div class="superman-module-nav-brand"><i class="fa fa-bolt"></i> <?php echo _l('superman_menu_name'); ?></div>
+<nav class="superman-module-nav sm-nav" aria-label="<?php echo html_escape(_l('superman_menu_name')); ?>">
     <?php foreach ($supermanNavItems as $item) { ?>
-        <?php
-        $isActive = false;
-        if ($item['match'] === '/admin/superman') {
-            $isActive = (strpos($supermanCurrentUri, '/admin/superman') !== false && strpos($supermanCurrentUri, '/admin/superman/') === false);
-        } else {
-            $isActive = strpos($supermanCurrentUri, $item['match']) !== false;
-        }
-        $label = ucwords(strtolower(str_replace(['_', '-'], ' ', (string) $item['label'])));
-        ?>
-        <a href="<?php echo $item['url']; ?>" class="superman-nav-btn <?php echo $isActive ? 'active' : ''; ?>">
-            <i class="<?php echo html_escape($item['icon']); ?>"></i>
-            <span><?php echo html_escape($label); ?></span>
+        <?php $isActive = ($item['key'] === $supermanSegment); ?>
+        <a href="<?php echo $item['url']; ?>" class="superman-nav-btn sm-nav-link<?php echo $isActive ? ' active' : ''; ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>
+            <i class="<?php echo html_escape($item['icon']); ?>" aria-hidden="true"></i>
+            <span><?php echo html_escape($item['label']); ?></span>
         </a>
     <?php } ?>
-</div>
+</nav>

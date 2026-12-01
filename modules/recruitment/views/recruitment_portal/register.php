@@ -29,7 +29,7 @@
 					
 					<div class="form-group register-contact-phone-group">
 						<label class="control-label" for="phonenumber"><?php echo _l('clients_phone'); ?></label>
-						<input type="text" class="form-control" name="phonenumber" id="phonenumber" value="<?php echo set_value('contact_phonenumber'); ?>">
+						<input type="text" class="form-control" name="phonenumber" id="phonenumber" value="<?php echo set_value('phonenumber'); ?>">
 					</div>
 					
 					<div class="form-group register-password-group">

@@ -15,6 +15,7 @@
 	<?php echo compile_theme_css(); ?>
 	<script src="<?php echo base_url('assets/plugins/jquery/jquery.min.js'); ?>"></script>
 		<?php app_rec_portal_head(); ?>
+<?php smartchoice_enqueue_form_retention(); ?>
 </head>
 <body class="customers<?php if(is_mobile()){echo ' mobile';}?><?php if(isset($bodyclass)){echo ' ' . $bodyclass; } ?>" <?php if($isRTL == 'true'){ echo 'dir="rtl"';} ?>>
 	<?php hooks()->do_action('customers_after_body_start'); ?>

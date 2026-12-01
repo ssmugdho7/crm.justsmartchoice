@@ -18,15 +18,19 @@ $t = [
     ],
 ];
 $L = $t[$lang];
-$portal_error = $this->input->get('error');
+$portal_error = ($submission_error ?? '') ?: (string) $this->input->get('error');
 $error_messages = [
+    'validation' => $lang === 'es' ? 'Indique el nombre de la empresa y revise la dirección de correo electrónico.' : 'Enter a company name and check the email address.',
     'security' => $lang === 'es' ? 'La verificación de seguridad falló. Actualice la página e intente nuevamente.' : 'Security verification failed. Please refresh the page and try again.',
     'save_failed' => $lang === 'es' ? 'No se pudo guardar la información. Revise los campos e intente nuevamente.' : 'The information could not be saved. Please review the form and try again.',
 ];
-function sc_portal_value($salesperson, $field) {
-    if (!$salesperson) { return ''; }
-    return isset($salesperson->$field) ? $salesperson->$field : '';
-}
+$submitted_data = $submitted_data ?? [];
+$value = static function ($field) use ($salesperson, $submitted_data) {
+    if (array_key_exists($field, $submitted_data)) {
+        return is_scalar($submitted_data[$field]) ? (string) $submitted_data[$field] : '';
+    }
+    return $salesperson->$field ?? '';
+};
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $lang; ?>">
@@ -53,6 +57,7 @@ function sc_portal_value($salesperson, $field) {
         .smart-help-text{font-size:13px;color:#6b7280;margin-top:5px;}
         @media(max-width:767px){body{padding:12px}.portal-card,.portal-header{padding:18px}.language-box{text-align:center}.portal-logo{max-width:220px}}
     </style>
+<?php smartchoice_enqueue_form_retention(); ?>
 </head>
 <body>
 <div class="portal-wrap">
@@ -70,8 +75,8 @@ function sc_portal_value($salesperson, $field) {
 
     <div class="portal-header text-center">
         <img src="<?php echo html_escape($logo_url); ?>" class="portal-logo" alt="Smart Choice Contractors USA">
-        <?php if (!$is_register && !empty(sc_portal_value($salesperson, 'profile_image'))) { ?>
-            <div><img src="<?php echo base_url(sc_portal_value($salesperson, 'profile_image')); ?>" class="profile-image" alt="Salesperson Profile Picture"></div>
+        <?php if (!$is_register && !empty($value('profile_image'))) { ?>
+            <div><img src="<?php echo base_url($value('profile_image')); ?>" class="profile-image" alt="Salesperson Profile Picture"></div>
         <?php } ?>
         <h2 class="portal-title"><?php echo $L['title']; ?></h2>
         <p><?php echo $L['subtitle']; ?></p>
@@ -89,20 +94,20 @@ function sc_portal_value($salesperson, $field) {
         <div class="portal-card">
             <h4><?php echo $L['company_info']; ?></h4>
             <div class="row">
-                <div class="col-md-6 form-group"><label><?php echo $L['company_name']; ?></label><input name="company" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'company')); ?>" required></div>
-                <div class="col-md-6 form-group"><label><?php echo $L['contact_name']; ?></label><input name="contact_name" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'contact_name')); ?>"></div>
-                <div class="col-md-6 form-group"><label><?php echo $L['email']; ?></label><input name="email" type="email" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'email')); ?>"></div>
-                <div class="col-md-6 form-group"><label><?php echo $L['phone']; ?></label><input name="phone" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'phone')); ?>"></div>
-                <div class="col-md-6 form-group"><label><?php echo $L['trade']; ?></label><input name="trade" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'trade')); ?>"></div>
-                <div class="col-md-6 form-group"><label><?php echo $L['license']; ?></label><input name="license_number" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'license_number')); ?>"></div>
-                <div class="col-md-6 form-group"><label><?php echo $L['dbpr']; ?></label><input name="dbpr_link" class="form-control" placeholder="www.myfloridalicense.com/..." value="<?php echo html_escape(sc_portal_value($salesperson, 'dbpr_link')); ?>"><div class="smart-help-text">You can enter with or without https://</div></div>
-                <div class="col-md-6 form-group"><label><?php echo $L['county']; ?></label><input name="county_license_link" class="form-control" placeholder="county website license verification link" value="<?php echo html_escape(sc_portal_value($salesperson, 'county_license_link')); ?>"><div class="smart-help-text">You can enter with or without https://</div></div>
-                <div class="col-md-6 form-group"><label><?php echo $L['insurance']; ?></label><input name="insurance_expiration" type="date" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'insurance_expiration')); ?>"></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['company_name']; ?></label><input name="company" class="form-control" value="<?php echo html_escape($value('company')); ?>" required></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['contact_name']; ?></label><input name="contact_name" class="form-control" value="<?php echo html_escape($value('contact_name')); ?>"></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['email']; ?></label><input name="email" type="email" class="form-control" value="<?php echo html_escape($value('email')); ?>"></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['phone']; ?></label><input name="phone" class="form-control" value="<?php echo html_escape($value('phone')); ?>"></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['trade']; ?></label><input name="trade" class="form-control" value="<?php echo html_escape($value('trade')); ?>"></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['license']; ?></label><input name="license_number" class="form-control" value="<?php echo html_escape($value('license_number')); ?>"></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['dbpr']; ?></label><input name="dbpr_link" class="form-control" placeholder="www.myfloridalicense.com/..." value="<?php echo html_escape($value('dbpr_link')); ?>"><div class="smart-help-text">You can enter with or without https://</div></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['county']; ?></label><input name="county_license_link" class="form-control" placeholder="county website license verification link" value="<?php echo html_escape($value('county_license_link')); ?>"><div class="smart-help-text">You can enter with or without https://</div></div>
+                <div class="col-md-6 form-group"><label><?php echo $L['insurance']; ?></label><input name="insurance_expiration" type="date" class="form-control" value="<?php echo html_escape($value('insurance_expiration')); ?>"></div>
                 <div class="col-md-6 form-group"><label><?php echo $L['picture']; ?></label><input type="file" name="profile_image_file" class="form-control" accept="image/*"></div>
-                <div class="col-md-12 form-group"><label><?php echo $L['address']; ?></label><textarea name="address" class="form-control" rows="2"><?php echo html_escape(sc_portal_value($salesperson, 'address')); ?></textarea></div>
-                <div class="col-md-4 form-group"><label><?php echo $L['city']; ?></label><input name="city" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'city')); ?>"></div>
-                <div class="col-md-4 form-group"><label><?php echo $L['state']; ?></label><input name="state" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'state')); ?>"></div>
-                <div class="col-md-4 form-group"><label><?php echo $L['zip']; ?></label><input name="zip" class="form-control" value="<?php echo html_escape(sc_portal_value($salesperson, 'zip')); ?>"></div>
+                <div class="col-md-12 form-group"><label><?php echo $L['address']; ?></label><textarea name="address" class="form-control" rows="2"><?php echo html_escape($value('address')); ?></textarea></div>
+                <div class="col-md-4 form-group"><label><?php echo $L['city']; ?></label><input name="city" class="form-control" value="<?php echo html_escape($value('city')); ?>"></div>
+                <div class="col-md-4 form-group"><label><?php echo $L['state']; ?></label><input name="state" class="form-control" value="<?php echo html_escape($value('state')); ?>"></div>
+                <div class="col-md-4 form-group"><label><?php echo $L['zip']; ?></label><input name="zip" class="form-control" value="<?php echo html_escape($value('zip')); ?>"></div>
             </div>
         </div>
         <div class="portal-card">

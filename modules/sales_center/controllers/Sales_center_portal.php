@@ -14,11 +14,16 @@ class Sales_center_portal extends App_Controller
     public function register()
     {
         if ($this->input->post()) {
+            $submitted = $this->input->post();
             if (!$this->validate_portal_security()) {
-                set_alert('danger', 'Security verification failed. Please refresh the page and try again.');
-                redirect(sales_center_portal_register_url() . '?error=security');
+                $this->render_form(null, $submitted, 'security');
+                return;
             }
-            $data = $this->input->post();
+            if (!$this->valid_form_values($submitted)) {
+                $this->render_form(null, $submitted, 'validation');
+                return;
+            }
+            $data = $submitted;
             if (!isset($_POST['custom_fields']) || !is_array($_POST['custom_fields'])) {
                 $_POST['custom_fields'] = [];
             }
@@ -61,16 +66,13 @@ class Sales_center_portal extends App_Controller
                 redirect(sales_center_portal_success_url($data['portal_token']));
             }
 
-            redirect(sales_center_portal_register_url() . '?error=save_failed');
+            $this->render_form(null, $submitted, 'save_failed');
+            return;
         }
 
-        $data['title'] = 'Salesperson Registration Portal';
-        $data['token'] = '';
-        $data['salesperson'] = null;
-        $data['files'] = [];
-        $data['is_register'] = true;
-        $this->load->view('sales_center/portal/profile', $data);
+        $this->render_form(null);
     }
+
 
     public function profile($token = '')
     {
@@ -88,11 +90,16 @@ class Sales_center_portal extends App_Controller
         }
 
         if ($this->input->post()) {
+            $submitted = $this->input->post();
             if (!$this->validate_portal_security()) {
-                set_alert('danger', 'Security verification failed. Please refresh the page and try again.');
-                redirect(sales_center_portal_profile_url($token) . '?error=security');
+                $this->render_form($salesperson, $submitted, 'security');
+                return;
             }
-            $data = $this->input->post();
+            if (!$this->valid_form_values($submitted)) {
+                $this->render_form($salesperson, $submitted, 'validation');
+                return;
+            }
+            $data = $submitted;
             if (!isset($_POST['custom_fields']) || !is_array($_POST['custom_fields'])) {
                 $_POST['custom_fields'] = [];
             }
@@ -118,17 +125,34 @@ class Sales_center_portal extends App_Controller
                 }
                 redirect(sales_center_portal_success_url($token));
             }
-            redirect(sales_center_portal_profile_url($token) . '?error=save_failed');
+            $this->render_form($salesperson, $submitted, 'save_failed');
+            return;
         }
 
-        $data['title'] = 'Salesperson Portal';
-        $data['token'] = $token;
-        $data['salesperson'] = $salesperson;
-        $data['files'] = $this->sales_center_model->get_files($salesperson->id, 'salesperson');
-        $data['is_register'] = false;
-        $this->load->view('sales_center/portal/profile', $data);
+        $this->render_form($salesperson);
     }
 
+
+    private function valid_form_values(array $values)
+    {
+        $company = $values['company'] ?? '';
+        $email = $values['email'] ?? '';
+        return is_string($company) && trim($company) !== '' && is_string($email)
+            && (trim($email) === '' || filter_var(trim($email), FILTER_VALIDATE_EMAIL));
+    }
+
+    private function render_form($salesperson, array $submitted = [], $error = '')
+    {
+        $this->load->view('sales_center/portal/profile', [
+            'title' => $salesperson ? 'Salesperson Portal' : 'Salesperson Registration Portal',
+            'token' => $salesperson->portal_token ?? '',
+            'salesperson' => $salesperson,
+            'files' => $salesperson ? $this->sales_center_model->get_files($salesperson->id, 'salesperson') : [],
+            'is_register' => !$salesperson,
+            'submitted_data' => $submitted,
+            'submission_error' => $error,
+        ]);
+    }
 
     public function success($token = '')
     {

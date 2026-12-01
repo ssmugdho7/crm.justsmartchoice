@@ -64,6 +64,9 @@ class Superman extends AdminController
     public function toggle_mapping($id)
     {
         $this->guard('edit');
+        if ($this->input->method(true) !== 'POST') {
+            show_error('Method not allowed', 405);
+        }
         $this->superman_model->toggle_mapping((int)$id);
         set_alert('success', _l('superman_saved'));
         redirect(admin_url('superman'));
@@ -148,6 +151,9 @@ class Superman extends AdminController
     public function restore_profile($id)
     {
         $this->guard('edit');
+        if ($this->input->method(true) !== 'POST') {
+            show_error('Method not allowed', 405);
+        }
         $success = $this->superman_model->restore_profile((int)$id);
         set_alert($success ? 'success' : 'warning', $success ? _l('superman_profile_restored') : _l('superman_save_failed'));
         redirect(admin_url('superman/settings'));

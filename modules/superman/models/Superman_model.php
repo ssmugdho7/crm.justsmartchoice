@@ -321,11 +321,38 @@ class Superman_model extends App_Model
     {
         $this->save_profile('Automatic Backup ' . date('Y-m-d H:i:s'), 'settings', $this->get_settings_payload(), false);
         $keys = array_keys($this->get_settings_payload());
+        $dimensions = [
+            'superman_sidebar_width' => [180, 420, '260'],
+            'superman_topbar_height' => [48, 96, '64'],
+            'superman_logo_max_height' => [24, 120, '54'],
+            'superman_menu_font_size' => [11, 22, '14'],
+            'superman_mobile_menu_font_size' => [12, 26, '16'],
+            'superman_table_name_width' => [120, 420, '180'],
+            'superman_table_email_width' => [120, 360, '160'],
+        ];
+        $colors = [
+            'superman_primary_color' => '#169179',
+            'superman_secondary_color' => '#0057b8',
+            'superman_accent_color' => '#f47c20',
+            'superman_dark_color' => '#263238',
+            'superman_surface_color' => '#f5f7f8',
+        ];
         foreach ($keys as $key) {
             if (strpos($key, 'enable_') !== false || in_array($key, ['superman_overwrite_existing','superman_dropdown_single_scrollbar','superman_gradient_white_text','superman_sleek_mode'], true)) {
                 update_option($key, isset($data[$key]) ? '1' : '0');
+            } elseif (isset($dimensions[$key])) {
+                [$min, $max, $fallback] = $dimensions[$key];
+                $value = filter_var($data[$key] ?? null, FILTER_VALIDATE_INT);
+                update_option($key, (string)(($value === false || $value < $min || $value > $max) ? $fallback : $value));
+            } elseif (isset($colors[$key])) {
+                $value = trim((string)($data[$key] ?? ''));
+                update_option($key, preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? strtolower($value) : $colors[$key]);
             } elseif (isset($data[$key])) {
-                update_option($key, trim((string)$data[$key]));
+                $value = trim((string)$data[$key]);
+                if ($key === 'superman_client_login_button_size' && !in_array($value, ['small', 'medium', 'compact'], true)) {
+                    $value = 'medium';
+                }
+                update_option($key, $value);
             }
         }
         return true;

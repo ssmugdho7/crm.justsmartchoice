@@ -16,3 +16,5 @@
 .superman-module-nav-brand{display:inline-flex;align-items:center;gap:7px;font-size:17px;font-weight:900;color:#183d36;padding:7px 10px;margin-right:auto;white-space:nowrap}.superman-module-nav-brand i{color:var(--superman-accent)}@media(max-width:768px){.superman-module-nav-brand{grid-column:1/-1;justify-content:center;margin-right:0}}
 
 .superman-flow-actions{display:flex;align-items:stretch;gap:8px;margin-top:25px}.superman-flow-actions .btn{flex:1 1 0;min-height:36px;margin:0!important;white-space:normal}.superman-flow-actions .superman-btn{display:inline-flex;align-items:center;justify-content:center}@media(max-width:768px){.superman-flow-actions{flex-wrap:wrap}.superman-flow-actions .btn{flex:1 1 100%}}
+
+.superman-inline-form{display:inline;margin:0}.superman-inline-form .btn{margin:0}

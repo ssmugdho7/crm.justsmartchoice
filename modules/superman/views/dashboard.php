@@ -142,7 +142,7 @@ function superman_front_label($value) {
                     <td><?php echo html_escape(superman_front_label($map['map_group'])); ?></td>
                     <td><?php echo $map['is_active'] ? '<span class="label label-success">'._l('superman_active').'</span>' : '<span class="label label-default">'._l('superman_inactive').'</span>'; ?></td>
                     <td class="superman-actions">
-                      <a href="<?php echo admin_url('superman/toggle_mapping/'.$map['id']); ?>" class="btn btn-default btn-xs"><?php echo $map['is_active'] ? _l('disable') : _l('enable'); ?></a>
+                      <?php echo form_open(admin_url('superman/toggle_mapping/'.$map['id']), ['class' => 'superman-inline-form']); ?><button type="submit" class="btn btn-default btn-xs"><?php echo $map['is_active'] ? _l('disable') : _l('enable'); ?></button><?php echo form_close(); ?>
                       <?php if ((int)$map['is_locked_default'] === 0) { ?><a href="<?php echo admin_url('superman/delete_mapping/'.$map['id']); ?>" class="btn btn-danger btn-xs _delete"><i class="fa fa-trash"></i></a><?php } else { ?><span class="label label-info"><?php echo _l('superman_default'); ?></span><?php } ?>
                     </td>
                   </tr>
@@ -180,7 +180,7 @@ function superman_front_label($value) {
           <div class="panel-heading"><h4><?php echo _l('superman_saved_profiles'); ?></h4></div>
           <div class="panel-body">
             <?php if (empty($profiles)) { ?><p class="text-muted"><?php echo _l('superman_no_profiles'); ?></p><?php } ?>
-            <?php foreach ($profiles as $profile) { ?><div class="superman-profile-row"><span><?php echo html_escape(superman_front_label($profile['profile_name'])); ?></span><a class="btn btn-default btn-xs" href="<?php echo admin_url('superman/restore_profile/'.$profile['id']); ?>"><?php echo _l('superman_restore'); ?></a></div><?php } ?>
+            <?php foreach ($profiles as $profile) { ?><div class="superman-profile-row"><span><?php echo html_escape(superman_front_label($profile['profile_name'])); ?></span><?php echo form_open(admin_url('superman/restore_profile/'.$profile['id']), ['class' => 'superman-inline-form']); ?><button type="submit" class="btn btn-default btn-xs"><?php echo _l('superman_restore'); ?></button><?php echo form_close(); ?></div><?php } ?>
           </div>
         </div>
       </div>

@@ -77,7 +77,7 @@ if (!isset($profiles) || !is_array($profiles)) {
           <hr>
           <?php if(empty($profiles)){ ?><p class="text-muted"><?php echo _l('superman_no_profiles'); ?></p><?php } ?>
           <?php foreach($profiles as $profile){ ?>
-            <div class="superman-profile-row"><span><?php echo html_escape(ucwords(str_replace(['_', '-'], ' ', (string) $profile['profile_name']))); ?></span><a href="<?php echo admin_url('superman/restore_profile/'.$profile['id']); ?>" class="btn btn-default btn-xs"><?php echo _l('superman_restore'); ?></a></div>
+            <div class="superman-profile-row"><span><?php echo html_escape(ucwords(str_replace(['_', '-'], ' ', (string) $profile['profile_name']))); ?></span><?php echo form_open(admin_url('superman/restore_profile/'.$profile['id']), ['class' => 'superman-inline-form']); ?><button type="submit" class="btn btn-default btn-xs"><?php echo _l('superman_restore'); ?></button><?php echo form_close(); ?></div>
           <?php } ?>
         </div></div>
       </div>

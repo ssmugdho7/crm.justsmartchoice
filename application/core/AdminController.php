@@ -31,11 +31,16 @@ class AdminController extends App_Controller
         }
 
         if ($this->uri->segment(3) != 'notifications_check'
+            && !in_array(strtolower($this->router->fetch_class() . '/' . $this->router->fetch_method()), [
+                'smart_choice_ui/active_time_heartbeat',
+                'reminders/due',
+                'smart_choice_call_center/token',
+            ], true)
             && !(($this->input->is_ajax_request() || strtolower($this->router->fetch_method()) === 'pusher_auth')
                 && strcasecmp($this->router->fetch_class(), 'Prchat_Controller') === 0
                 && in_array(strtolower($this->router->fetch_method()), ['users', 'pusher_auth', 'getmessages', 'getgroupmessages'], true))) {
-            // End customer preview on admin navigation/actions. Read-only chat polls can
-            // run in another tab during a customer recording/upload and must not end it.
+            // End customer preview on deliberate admin navigation/actions. Background
+            // activity, reminder, phone and chat requests in other tabs retain it.
             foreach (['client_user_id', 'contact_user_id', 'client_logged_in', 'logged_in_as_client'] as $sk) {
                 if ($this->session->has_userdata($sk)) {
                     $this->session->unset_userdata($sk);

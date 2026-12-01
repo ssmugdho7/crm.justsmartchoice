@@ -26,11 +26,15 @@ foreach (['users','pusher_auth','getMessages','getGroupMessages'] as $method) {
 }
 $result = $fixture->run($block,'Prchat_Controller','pusher_auth',false);
 if (($result['contact_user_id'] ?? null) !== 32) { throw new RuntimeException('JSONP realtime authentication must preserve preview too'); }
-foreach ([['Prchat_Controller','chat_full_view',false],['Prchat_Controller','getGroupMessages',false],['Prchat_Controller','send',true],['Clients','client',true],['Authentication','logout',false]] as [$class,$method,$ajax]) {
+foreach ([['Smart_choice_ui','active_time_heartbeat',true],['Reminders','due',false],['Reminders','due',true],['Smart_choice_call_center','token',true]] as [$class,$method,$ajax]) {
+    $result=$fixture->run($block,$class,$method,$ajax);
+    if (($result['contact_user_id']??null)!==32 || empty($result['client_logged_in'])) { throw new RuntimeException('Passive admin endpoint ends portal session: '.$class.'/'.$method); }
+}
+foreach ([['Smart_choice_ui','save_theme',true],['Reminders','dismiss',true],['Smart_choice_call_center','settings',false],['Prchat_Controller','chat_full_view',false],['Prchat_Controller','getGroupMessages',false],['Prchat_Controller','send',true],['Clients','client',true],['Authentication','logout',false]] as [$class,$method,$ajax]) {
     $result = $fixture->run($block,$class,$method,$ajax);
     foreach (['client_user_id','contact_user_id','client_logged_in','logged_in_as_client'] as $key) {
         if (array_key_exists($key,$result)) { throw new RuntimeException('Admin navigation/actions must still end the client preview: '.$class.'/'.$method); }
     }
     if (empty($result['staff_logged_in']) || $result['staff_user_id'] !== 18) { throw new RuntimeException('Staff identity changed'); }
 }
-echo "PASS background chat polls preserve preview; admin navigation/actions retain native cleanup and staff identity\n";
+echo "PASS background heartbeat, reminders, phone and chat preserve preview; admin navigation/actions retain native cleanup and staff identity\n";

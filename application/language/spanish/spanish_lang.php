@@ -4208,3 +4208,15 @@ $lang['theme_style'] = 'Estilo del tema';
 $lang['sc_google_calendar_unavailable'] = '%s calendario(s) de Google no están disponibles. Los eventos del CRM y los calendarios de Google accesibles siguen funcionando. Revisa los identificadores guardados, los permisos de Google y la configuración de la API.';
 
 $lang['sc_type_delete_to_confirm'] = 'Escriba DELETE para confirmar la eliminación.';
+
+$lang['sc_customer_files_help'] = 'Suba un archivo desde su dispositivo, o elija uno de Dropbox o Google Drive y pulse Agregar archivo seleccionado.';
+$lang['sc_customer_files_selected'] = 'Archivo seleccionado — aún no agregado';
+$lang['sc_customer_files_add'] = 'Agregar archivo seleccionado';
+$lang['sc_customer_files_saving'] = 'Agregando archivo…';
+$lang['sc_customer_files_added'] = 'Archivo agregado a su portal. Use Ver para abrirlo o Quitar para quitarlo del portal.';
+$lang['sc_customer_files_failed'] = 'No se pudo completar la acción. Actualice la página e inténtelo de nuevo.';
+$lang['sc_customer_files_session'] = 'Su sesión ha caducado. Inicie sesión en una pestaña nueva, luego vuelva e inténtelo de nuevo.';
+$lang['sc_customer_files_removed'] = 'Archivo quitado de su portal.';
+$lang['sc_customer_files_link_removed'] = 'Enlace quitado de su portal. El archivo original permanece en Dropbox o Google Drive.';
+$lang['sc_customer_files_remove_link'] = '¿Quitar este enlace de su portal? El archivo original permanecerá en Dropbox o Google Drive.';
+$lang['sc_customer_files_link_saved'] = 'Enlace de %s guardado en su portal';

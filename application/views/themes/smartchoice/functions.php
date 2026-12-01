@@ -64,6 +64,10 @@ function theme_assets()
             base_url($CI->app_scripts->core_file(theme_assets_path() . '/js', 'clients.js')) . '?v=' . $CI->app_css->core_version(),
             ['common-js']
         );
+        if (strtolower($CI->router->fetch_class()) === 'clients' && $CI->router->fetch_method() === 'files') {
+            $filesScript = theme_assets_path() . '/js/customer-files.js';
+            $CI->app_scripts->theme('customer-files-js', base_url($filesScript) . '?v=' . filemtime(FCPATH . $filesScript), ['theme-js']);
+        }
     }
 
     // CSS

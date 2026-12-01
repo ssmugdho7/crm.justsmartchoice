@@ -397,3 +397,10 @@ body.sc-customer-enhanced #content,body.sc-customer-enhanced #sc-privacy-policy{
 .open-ticket-attachments-area .input-group>input[type="file"]{flex:1;min-width:0;height:34px!important}
 .open-ticket-attachments-area .input-group-btn{display:flex;width:auto;flex:none}
 .open-ticket-attachments-area .input-group-btn>.btn{display:flex;align-items:center;justify-content:center;height:34px!important;min-height:34px!important;width:38px;padding:0!important;line-height:1;margin-top:0!important;margin-bottom:0!important}
+
+.sc-files-page .sc-files-help{color:#465d55;line-height:1.6;margin-bottom:16px}
+.sc-files-page .sc-external-selection{background:#eef8f3;border:1px solid #93c9b5;border-radius:8px;padding:16px;margin-bottom:18px}
+.sc-files-page .sc-selected-file-name{display:block;overflow-wrap:anywhere;margin-top:6px;color:#173e30}
+.sc-files-page .sc-file-source{display:block;color:#466158;margin-top:6px}
+.sc-files-page .sc-file-actions .sc-file-view,.sc-files-page .sc-file-actions .sc-file-view:visited{color:#fff}
+.sc-files-page #sc-files-feedback a{font-weight:600;text-decoration:underline}

@@ -4406,3 +4406,15 @@ $lang['signature_health_file'] = 'Signature File';
 $lang['sc_google_calendar_unavailable'] = '%s Google calendar feed(s) are unavailable. CRM events and accessible Google calendars continue to work. Check the saved calendar IDs, Google sharing permissions, and API configuration.';
 
 $lang['sc_type_delete_to_confirm'] = 'Type DELETE to confirm deletion.';
+
+$lang['sc_customer_files_help'] = 'Upload from your device, or choose a file from Dropbox or Google Drive and click Add selected file.';
+$lang['sc_customer_files_selected'] = 'Selected file — not added yet';
+$lang['sc_customer_files_add'] = 'Add selected file';
+$lang['sc_customer_files_saving'] = 'Adding file…';
+$lang['sc_customer_files_added'] = 'File added to your portal. Use View to open it or Remove to remove it from the portal.';
+$lang['sc_customer_files_failed'] = 'The file action could not be completed. Please refresh the page and try again.';
+$lang['sc_customer_files_session'] = 'Your session has expired. Sign in in a new tab, then return here and try again.';
+$lang['sc_customer_files_removed'] = 'File removed from your portal.';
+$lang['sc_customer_files_link_removed'] = 'Link removed from your portal. The original file remains in Dropbox or Google Drive.';
+$lang['sc_customer_files_remove_link'] = 'Remove this link from your portal? The original file will remain in Dropbox or Google Drive.';
+$lang['sc_customer_files_link_saved'] = '%s link saved in your portal';

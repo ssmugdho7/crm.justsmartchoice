@@ -546,7 +546,18 @@ class Clients extends ClientsController
     {
         $success = false;
         if ($this->input->post('external')) {
-            $file                        = $this->input->post('files');
+            $file = $this->input->post('files');
+            $provider = $this->input->post('external');
+            $valid = in_array($provider, ['dropbox', 'gdrive'], true)
+                && is_array($file) && count($file) === 1 && isset($file[0]) && is_array($file[0])
+                && isset($file[0]['name'], $file[0]['link'])
+                && is_string($file[0]['name']) && trim($file[0]['name']) !== ''
+                && is_string($file[0]['link']) && filter_var($file[0]['link'], FILTER_VALIDATE_URL)
+                && strtolower((string) parse_url($file[0]['link'], PHP_URL_SCHEME)) === 'https';
+            if (!$valid) {
+                return $this->output->set_status_header(422)->set_content_type('application/json')
+                    ->set_output(json_encode(['success' => false, 'message' => _l('sc_customer_files_failed')]));
+            }
             $file[0]['staffid']          = 0;
             $file[0]['contact_id']       = get_contact_user_id();
             $file['visible_to_customer'] = 1;
@@ -565,6 +576,15 @@ class Clients extends ClientsController
                 get_contact_user_id(),
                 get_client_user_id()
             );
+        }
+        if ($this->input->post('external')) {
+            $message = _l($success ? 'sc_customer_files_added' : 'sc_customer_files_failed');
+            if ($success) {
+                set_alert('success', $message);
+            }
+            return $this->output->set_status_header($success ? 200 : 500)
+                ->set_content_type('application/json')
+                ->set_output(json_encode(['success' => (bool) $success, 'message' => $message]));
         }
     }
 
@@ -587,9 +607,16 @@ class Clients extends ClientsController
             show_404();
             return;
         }
-        if ($this->clients_model->delete_attachment((int) $id)) {
-            set_alert('success', _l('deleted', _l('file')));
+        $success = $this->clients_model->delete_attachment((int) $id);
+        $message = $success
+            ? _l(empty($file->external) ? 'sc_customer_files_removed' : 'sc_customer_files_link_removed')
+            : _l('sc_customer_files_failed');
+        if ($this->input->is_ajax_request()) {
+            return $this->output->set_status_header($success ? 200 : 500)
+                ->set_content_type('application/json')
+                ->set_output(json_encode(['success' => (bool) $success, 'message' => $message]));
         }
+        set_alert($success ? 'success' : 'warning', $message);
         redirect(site_url('clients/files'));
     }
 

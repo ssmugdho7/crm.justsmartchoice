@@ -5,6 +5,21 @@
 <?php hooks()->do_action('after_customers_area_files_heading'); ?>
 <div class="panel_s sc-files-page">
     <div class="panel-body">
+        <p class="sc-files-help"><?= e(_l('sc_customer_files_help')); ?></p>
+        <div id="sc-files-feedback" class="alert hide" role="status" aria-live="polite"></div>
+        <div id="sc-external-selection" class="sc-external-selection hide"
+            data-saving="<?= e(_l('sc_customer_files_saving')); ?>"
+            data-failed="<?= e(_l('sc_customer_files_failed')); ?>"
+            data-session="<?= e(_l('sc_customer_files_session')); ?>"
+            data-login-url="<?= e(site_url('authentication/login')); ?>"
+            data-login-label="<?= e(_l('login')); ?>">
+            <strong><?= e(_l('sc_customer_files_selected')); ?></strong>
+            <span class="sc-selected-file-name"></span>
+            <div class="sc-file-actions">
+                <button type="button" id="sc-add-selected-file" class="btn btn-primary"><?= e(_l('sc_customer_files_add')); ?></button>
+                <button type="button" id="sc-cancel-selected-file" class="btn btn-default"><?= e(_l('cancel')); ?></button>
+            </div>
+        </div>
         <?= form_open_multipart(site_url('clients/upload_files'), ['class' => 'dropzone', 'id' => 'files-upload']); ?>
         <input type="file" name="file" multiple class="hide" />
         <?= form_close(); ?>
@@ -82,13 +97,14 @@
                             echo '</div>';
                         } ?>
                         <?php if ($is_image) { ?><strong class="sc-file-name"><?= e($file['file_name']); ?></strong><?php } ?>
+                        <?php if ($is_external) { ?><small class="sc-file-source"><?= e(_l('sc_customer_files_link_saved', $file['external'] === 'dropbox' ? 'Dropbox' : 'Google Drive')); ?></small><?php } ?>
                         <div class="sc-file-actions">
                             <?php if ($can_preview) { ?>
                             <a class="btn sc-file-view" href="<?= e($view_url); ?>" target="_blank" rel="noopener noreferrer" aria-label="View <?= e($file['file_name']); ?>"><i class="fa fa-eye" aria-hidden="true"></i> View</a>
                             <?php } ?>
                             <a class="btn btn-default" href="<?= e($attachment_url); ?>" <?= $is_external ? 'target="_blank" rel="noopener noreferrer"' : ''; ?> aria-label="Download <?= e($file['file_name']); ?>"><i class="fa fa-download" aria-hidden="true"></i> Download</a>
                             <?php if (get_option('allow_contact_to_delete_files') == 1 && (int) $file['contact_id'] === (int) get_contact_user_id()) { ?>
-                            <?= form_open(site_url('clients/remove_uploaded_file/' . (int) $file['id']), ['class' => 'sc-file-remove-form', 'onsubmit' => 'return confirm(' . json_encode(_l('confirm_action_prompt'), JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP) . ');']); ?>
+                            <?= form_open(site_url('clients/remove_uploaded_file/' . (int) $file['id']), ['class' => 'sc-file-remove-form', 'data-confirm' => e($is_external ? _l('sc_customer_files_remove_link') : _l('confirm_action_prompt'))]); ?>
                             <button type="submit" class="btn btn-danger file-delete" aria-label="Remove <?= e($file['file_name']); ?>"><i class="fa fa-trash" aria-hidden="true"></i> Remove</button>
                             <?= form_close(); ?>
                             <?php } ?>

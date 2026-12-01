@@ -770,7 +770,7 @@ echo $select;
             </table>
         </div>
         <div class="col-md-8 col-md-offset-4">
-            <table class="table text-right">
+            <table class="table text-right sc-invoice-totals">
                 <tbody>
                     <tr id="subtotal">
                         <td>
@@ -790,24 +790,43 @@ echo $select;
                     $scInvoiceRemaining = isset($invoice) && isset($invoice->sc_remaining_balance) ? $invoice->sc_remaining_balance : 0;
                     ?>
                     <tr class="smart-choice-down-payment-row">
-                        <td><div class="row"><div class="col-md-7"><span class="bold tw-text-neutral-700">Down Payment / Partial Payment</span><div class="smart-choice-down-payment-help">Select percentage or fixed amount. The amount due now and remaining balance update automatically.</div></div><div class="col-md-5"><div class="input-group"><input type="text" inputmode="decimal" name="sc_down_payment_percent" value="<?= e($scInvoicePct); ?>" class="form-control"><span class="input-group-btn"><select name="sc_down_payment_mode" class="form-control"><option value="percent" <?= $scInvoiceMode === 'percent' ? 'selected' : ''; ?>>Percentage</option><option value="fixed" <?= $scInvoiceMode === 'fixed' ? 'selected' : ''; ?>>Fixed amount</option></select></span></div><input type="hidden" name="sc_down_payment_amount" value="<?= e($scInvoiceAmount); ?>"><input type="hidden" name="sc_contract_total" value="<?= e($scInvoiceContract); ?>"><input type="hidden" name="sc_remaining_balance" value="<?= e($scInvoiceRemaining); ?>"></div></div></td>
+                        <td>
+                            <div class="sc-invoice-totals-fields">
+                                <div>
+                                    <span class="bold tw-text-neutral-700">Down Payment / Partial Payment</span>
+                                    <div class="smart-choice-down-payment-help">Select percentage or fixed amount. The amount due now and remaining balance update automatically.</div>
+                                </div>
+                                <div>
+                                    <div class="sc-invoice-payment-controls">
+                                        <input type="text" inputmode="decimal" name="sc_down_payment_percent" value="<?= e($scInvoicePct); ?>" class="form-control">
+                                        <select name="sc_down_payment_mode" class="form-control">
+                                            <option value="percent" <?= $scInvoiceMode === 'percent' ? 'selected' : ''; ?>>Percentage</option>
+                                            <option value="fixed" <?= $scInvoiceMode === 'fixed' ? 'selected' : ''; ?>>Fixed amount</option>
+                                        </select>
+                                    </div>
+                                    <input type="hidden" name="sc_down_payment_amount" value="<?= e($scInvoiceAmount); ?>">
+                                    <input type="hidden" name="sc_contract_total" value="<?= e($scInvoiceContract); ?>">
+                                    <input type="hidden" name="sc_remaining_balance" value="<?= e($scInvoiceRemaining); ?>">
+                                </div>
+                            </div>
+                        </td>
                         <td class="smart-choice-down-payment-total"></td>
                     </tr>
                     <tr><td><span class="bold tw-text-neutral-700">Remaining Balance</span></td><td class="smart-choice-remaining-balance"></td></tr>
-<tr id="discount_area">
+                    <tr id="discount_area">
                         <td>
-                            <div class="row">
-                                <div class="col-md-3">
+                            <div class="sc-invoice-totals-fields">
+                                <div>
                                     <span class="bold tw-text-neutral-700"><?= _l('invoice_discount'); ?></span>
                                 </div>
-                                <div class="col-md-4">
+                                <div>
                                     <select name="sc_discount_reason" id="sc_discount_reason" class="selectpicker" data-width="100%" data-live-search="true">
                                         <?php $scDiscountReasons = [''=>'Select discount reason','AAA Member'=>'AAA Member','Senior Citizen'=>'Senior Citizen','Veteran'=>'Veteran','First Responder'=>'First Responder','Single Mom'=>'Single Mom','Single Parent'=>'Single Parent','First-Time Customer'=>'First-Time Customer','Referral'=>'Referral','Repeat Customer'=>'Repeat Customer','Loyalty Customer'=>'Loyalty Customer','Promotional'=>'Promotional','Employee'=>'Employee','Contractor Courtesy'=>'Contractor Courtesy','Other'=>'Other']; foreach ($scDiscountReasons as $scValue=>$scLabel) { ?>
                                         <option value="<?= e($scValue); ?>" <?= isset($invoice) && isset($invoice->sc_discount_reason) && $invoice->sc_discount_reason === $scValue ? 'selected' : ''; ?>><?= e($scLabel); ?></option>
                                         <?php } ?>
                                     </select>
                                 </div>
-                                <div class="col-md-5">
+                                <div>
                                     <div class="input-group" id="discount-total">
 
                                         <input type="number"
@@ -857,12 +876,12 @@ echo $select;
                     </tr>
                     <tr>
                         <td>
-                            <div class="row">
-                                <div class="col-md-7">
+                            <div class="sc-invoice-totals-fields">
+                                <div>
                                     <span
                                         class="bold tw-text-neutral-700"><?= _l('additional_charge_or_credit'); ?></span>
                                 </div>
-                                <div class="col-md-5">
+                                <div>
                                     <input type="text" inputmode="decimal" data-toggle="tooltip"
                                         data-title="<?= _l('numbers_not_formatted_while_editing'); ?>"
                                         value="<?= isset($invoice) ? $invoice->adjustment : 0; ?>"

@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $this->load->helper('smart_choice_sales_links');
-$this->app_css->add('sc-sales-form-layout', 'assets/css/sales-form-layout.css?v=1');
+$this->app_css->add('sc-sales-form-layout', 'assets/css/sales-form-layout.css?v=2');
 init_head();
 ?>
 <div id="wrapper">

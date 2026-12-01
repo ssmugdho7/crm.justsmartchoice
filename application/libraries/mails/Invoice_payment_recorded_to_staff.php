@@ -41,6 +41,7 @@ class Invoice_payment_recorded_to_staff extends App_mail_template
         
         $this->to($this->staff_email)
         ->set_rel_id($this->staffid)
+        ->set_merge_fields('staff_merge_fields', $this->staffid)
         ->set_merge_fields('client_merge_fields',
             $this->invoice->clientid,
             !is_client_logged_in() ? '' : get_contact_user_id()

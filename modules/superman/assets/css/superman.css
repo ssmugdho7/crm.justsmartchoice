@@ -18,3 +18,5 @@
 .superman-flow-actions{display:flex;align-items:stretch;gap:8px;margin-top:25px}.superman-flow-actions .btn{flex:1 1 0;min-height:36px;margin:0!important;white-space:normal}.superman-flow-actions .superman-btn{display:inline-flex;align-items:center;justify-content:center}@media(max-width:768px){.superman-flow-actions{flex-wrap:wrap}.superman-flow-actions .btn{flex:1 1 100%}}
 
 .superman-inline-form{display:inline;margin:0}.superman-inline-form .btn{margin:0}
+
+.superman-flow-actions .superman-btn{background:linear-gradient(135deg,#dc2626,#991b1b)!important;border:1px solid #991b1b!important;color:#fff!important;box-shadow:0 8px 18px rgba(153,27,27,.28)!important}.superman-flow-actions .superman-btn:hover,.superman-flow-actions .superman-btn:focus{background:linear-gradient(135deg,#b91c1c,#7f1d1d)!important;border-color:#7f1d1d!important;color:#fff!important}

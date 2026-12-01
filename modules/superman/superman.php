@@ -5,14 +5,14 @@ defined('BASEPATH') or exit('No direct script access allowed');
 /*
 Module Name: Superman
 Description: Smart Choice CRM field automation and merge control center. Automatically carries lead, customer, contact, address, project, estimate, proposal, contract, invoice, payment, and credit note data across Perfex CRM while allowing custom visual field maps, merge-field search, rollback profiles, and safe settings.
-Version: 1.2.5
+Version: 1.2.6
 Requires at least: 3.4.*
 Author: Smart Choice Contractors USA / Harold Cabrera
 Author URI: https://justsmartchoice.com/
 */
 
 define('SUPERMAN_MODULE_NAME', 'superman');
-define('SUPERMAN_VERSION', '1.2.5');
+define('SUPERMAN_VERSION', '1.2.7');
 define('SUPERMAN_PHP_COMPATIBILITY', '8.5');
 // Cache-buster for superman.css / superman.js; bump whenever the assets change.
 define('SUPERMAN_ASSET_VERSION', '1.2.5-ui2');

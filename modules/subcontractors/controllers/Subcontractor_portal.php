@@ -30,13 +30,14 @@ class Subcontractor_portal extends App_Controller
         $this->apply_portal_language();
         if ($this->input->post()) {
             $data = $this->input->post();
+            $submitted = $data;
             $fieldErrors = $this->validate_portal_submission($data);
             if (!$this->validate_portal_security()) {
                 $fieldErrors['recaptcha'] = _l('smartsource_security_verification_failed');
             }
             if (!empty($fieldErrors)) {
-                $this->store_portal_form_state($data, $fieldErrors);
-                redirect(smartsource_portal_register_url() . '?error=validation');
+                $this->render_portal_error($submitted, $fieldErrors, null, '');
+                return;
             }
 
             if (!isset($_POST['custom_fields']) || !is_array($_POST['custom_fields'])) {
@@ -58,8 +59,7 @@ class Subcontractor_portal extends App_Controller
                     if (preg_replace('/[^0-9]/', '', (string) $existing->phone) === preg_replace('/[^0-9]/', '', (string) ($data['phone'] ?? ''))) {
                         $duplicateErrors['phone'] = _l('smartsource_duplicate_phone');
                     }
-                    $this->store_portal_form_state($data, $duplicateErrors ?: ['form' => _l('smartsource_duplicate_application')]);
-                    redirect(smartsource_portal_register_url() . '?error=duplicate');
+                    $this->render_portal_error($submitted, $duplicateErrors ?: ['form' => _l('smartsource_duplicate_application')], null, '');
                     return;
                 }
 
@@ -86,8 +86,8 @@ class Subcontractor_portal extends App_Controller
             } catch (Throwable $e) {
                 log_message('error', 'Subcontractor portal registration failed: ' . $e->getMessage());
                 log_activity('Subcontractor Portal Registration Failed: ' . $e->getMessage());
-                $this->store_portal_form_state($data, ['form' => $this->public_registration_error($e)]);
-                redirect(smartsource_portal_register_url() . '?error=save_failed');
+                $this->render_portal_error($submitted, ['form' => $this->public_registration_error($e)], null, '');
+                return;
             }
         }
 
@@ -121,13 +121,14 @@ class Subcontractor_portal extends App_Controller
 
         if ($this->input->post()) {
             $data = $this->input->post();
+            $submitted = $data;
             $fieldErrors = $this->validate_portal_submission($data);
             if (!$this->validate_portal_security()) {
                 $fieldErrors['recaptcha'] = _l('smartsource_security_verification_failed');
             }
             if (!empty($fieldErrors)) {
-                $this->store_portal_form_state($data, $fieldErrors);
-                redirect(smartsource_portal_profile_url($token) . '?error=validation');
+                $this->render_portal_error($submitted, $fieldErrors, $subcontractor, $token);
+                return;
             }
 
             if (!isset($_POST['custom_fields']) || !is_array($_POST['custom_fields'])) {
@@ -156,8 +157,8 @@ class Subcontractor_portal extends App_Controller
                 }
                 redirect(smartsource_portal_success_url($token));
             }
-            $this->store_portal_form_state($data, ['form' => _l('smartsource_registration_failed')]);
-            redirect(smartsource_portal_profile_url($token) . '?error=save_failed');
+            $this->render_portal_error($submitted, ['form' => _l('smartsource_registration_failed')], $subcontractor, $token);
+            return;
         }
 
         $savedState = $this->consume_portal_form_state();
@@ -648,6 +649,22 @@ class Subcontractor_portal extends App_Controller
             $answers[$key] = trim((string) ($posted[$key] ?? ''));
         }
         return $answers;
+    }
+
+    private function render_portal_error(array $values, array $errors, $subcontractor, $token)
+    {
+        unset($values['g-recaptcha-response'], $values['smartsource_website'], $values[$this->security->get_csrf_token_name()]);
+        $isRegister = $subcontractor === null;
+        $this->load->view('portal/profile', [
+            'submitted_data' => $values,
+            'field_errors' => $errors,
+            'title' => _l($isRegister ? 'smartsource_portal_registration_title' : 'smartsource_portal_profile_heading'),
+            'token' => $token,
+            'subcontractor' => $subcontractor,
+            'files' => $isRegister ? [] : $this->smartsource_subcontractors_model->get_files((int) $subcontractor->id, 'subcontractor'),
+            'is_register' => $isRegister,
+            'portal_questions' => $this->get_portal_questions(),
+        ]);
     }
 
     private function store_portal_form_state(array $values, array $errors)

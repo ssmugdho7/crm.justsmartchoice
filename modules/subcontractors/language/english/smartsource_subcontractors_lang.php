@@ -1,4 +1,6 @@
 <?php
+$lang['smartsource_language_files_reselect'] = 'Please select your files again after changing language.';
+$lang['smartsource_language_save_failed'] = 'Unable to preserve your entries. Please enable browser session storage before changing language.';
 
 $lang['smartsource_subcontractors'] = 'Subcontractors';
 $lang['smartsource_subcontractor'] = 'Subcontractor';

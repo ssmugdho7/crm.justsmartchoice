@@ -1,4 +1,6 @@
 <?php
+$lang['smartsource_language_files_reselect'] = 'Seleccione sus archivos nuevamente después de cambiar el idioma.';
+$lang['smartsource_language_save_failed'] = 'No se pudieron conservar sus datos. Active el almacenamiento de sesión antes de cambiar el idioma.';
 
 $lang['smartsource_subcontractors'] = 'Sub Contratistas';
 $lang['smartsource_subcontractor'] = 'Sub Contratista';

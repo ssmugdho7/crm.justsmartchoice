@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
         <a href="/admin/edit/18?tab=profile&lang=es">Other record</a>
         <form id="profile" method="post">
           <input name="company" value="Saved company">
-          <textarea name="note"></textarea>
+          <textarea name="note">${failure ? 'Draft &amp; details' : ''}</textarea>
           <select name="region"><option value="FL">Florida</option><option value="GA">Georgia</option></select>
           <select name="trades[]" multiple><option value="roof">Roof</option><option value="paint">Paint</option></select>
           <input type="checkbox" name="notification" ${failure ? '' : 'checked'}>
@@ -69,13 +69,17 @@ const { chromium } = require('playwright');
     await page.getByRole('button', { name: 'Submit' }).click();
     await page.getByText('Correct the required field').waitFor();
     await verifyFields();
+    await page.getByRole('link', { name: 'Español', exact: true }).click();
+    await page.waitForURL('**/admin/edit/17?tab=profile&lang=es');
+    await page.waitForLoadState('domcontentloaded');
+    await verifyFields();
     await page.getByRole('link', { name: 'Other record' }).click();
     assert.equal(await page.locator('[name=company]').inputValue(), 'Saved company');
     assert.equal(await page.locator('[name=note]').inputValue(), '');
     await page.locator('[name=company]').fill('Successful submission');
     await page.getByRole('button', { name: 'Submit' }).click();
     assert.equal(await page.locator('[name=company]').inputValue(), 'Saved company');
-    console.log('PASS language switches, server validation, record isolation, successful submission, and sensitive field exclusions');
+    console.log('PASS language switches before and after server validation, record isolation, successful submission, and sensitive field exclusions');
   } finally {
     await browser.close();
   }

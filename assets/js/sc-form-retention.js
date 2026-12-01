@@ -54,11 +54,11 @@
     return initial ? field.defaultValue : field.value;
   }
 
-  function snapshot(form) {
+  function snapshot(form, includeDefaults) {
     const entries = [];
     for (const [key, group] of grouped(form)) {
       const values = group.map(field => fieldValue(field, false));
-      if (JSON.stringify(values) === JSON.stringify(group.map(field => fieldValue(field, true)))) continue;
+      if (!includeDefaults && JSON.stringify(values) === JSON.stringify(group.map(field => fieldValue(field, true)))) continue;
       entries.push([key, group.map((field, i) => ({
         choice: /^(checkbox|radio)$/.test(field.type) ? field.value : null,
         value: values[i],
@@ -80,9 +80,11 @@
 
   function save(reason, submittedForm) {
     try {
+      // Validation responses can render the user's submitted values as field defaults.
+      const includeDefaults = failedResponse();
       const forms = formsOnPage()
         .filter(entry => !submittedForm || entry.form === submittedForm)
-        .map(entry => [entry.key, snapshot(entry.form)]).filter(entry => entry[1].length);
+        .map(entry => [entry.key, snapshot(entry.form, includeDefaults)]).filter(entry => entry[1].length);
       const data = JSON.stringify({ reason, page: route(location.href), timestamp: Date.now(), forms });
       if (forms.length && data.length <= limit) sessionStorage.setItem(storageKey, data);
       else sessionStorage.removeItem(storageKey);

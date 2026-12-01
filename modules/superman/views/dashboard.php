@@ -78,8 +78,10 @@ function superman_front_label($value) {
           <div class="row mtop15">
             <div class="col-md-8"><?php echo render_input('flow_name', 'superman_flow_name', 'Custom Field Combination ' . date('Y-m-d H:i')); ?></div>
             <div class="col-md-4">
-              <button type="button" class="btn btn-default btn-block mtop25" id="superman-preview-canvas"><i class="fa fa-eye"></i> <?php echo _l('superman_preview_combination'); ?></button>
-              <button type="submit" class="btn superman-btn btn-block mtop10"><i class="fa fa-save"></i> <?php echo _l('superman_save_visual_combination'); ?></button>
+              <div class="superman-flow-actions">
+                <button type="button" class="btn btn-default" id="superman-preview-canvas"><i class="fa fa-eye"></i> <?php echo _l('superman_preview_combination'); ?></button>
+                <button type="submit" class="btn superman-btn" aria-label="<?php echo html_escape(_l('superman_save_visual_combination')); ?>"><i class="fa fa-save"></i> <?php echo _l('superman_save_visual_combination'); ?></button>
+              </div>
             </div>
           </div>
         <?php echo form_close(); ?>

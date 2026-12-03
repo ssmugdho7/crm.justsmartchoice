@@ -1,6 +1,6 @@
 /* ==========================================================================
    Superman — CRM-wide design controls (driven by Superman settings).
-   These intentionally apply across the admin and are unchanged.
+   These apply across the admin; table content and component colors stay local.
    ========================================================================== */
 :root{--superman-primary:#169179;--superman-secondary:#7fb79f;--superman-accent:#c7a56b;--superman-dark:#1f2933;--superman-surface:#f8faf8;--superman-logo-height:54px;--superman-menu-size:14px;--superman-mobile-menu-size:16px;--superman-topbar-height:64px;--superman-name-width:180px;--superman-email-width:160px}
 .hide-menu,.hide-menu svg{color:#fff!important;stroke:#fff!important}
@@ -11,9 +11,7 @@
 .dropdown-menu.open>.inner.open>ul.dropdown-menu.inner{overflow:visible!important;max-height:none!important}
 .btn.login,.clients_login .btn,.navbar a[href*="login"]{padding:5px 11px!important;font-size:12px!important;border-radius:999px!important}
 .table th[aria-label*="Full name"]{max-width:var(--superman-name-width,180px)!important;width:var(--superman-name-width,180px)!important}
-.table td a[href^="mailto:"],.table td:nth-child(3){max-width:var(--superman-email-width,160px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bg-gradient,.tw-bg-primary-600,.tw-bg-primary-700,[class*="gradient"]{color:#fff!important}
-.bg-gradient:hover,.tw-bg-primary-600:hover,.tw-bg-primary-700:hover,[class*="gradient"]:hover{color:#111!important}
+.admin .table td a[href^="mailto:"]{display:inline-block;max-width:var(--superman-email-width,160px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 @media (max-width:900px){
   .hide-menu,.hide-menu svg,.mobile-menu-toggle,.navbar-toggle{color:#fff!important;stroke:#fff!important}
   .admin #side-menu li a,.admin .navbar-nav>li>a{font-size:var(--superman-mobile-menu-size,16px)!important;line-height:1.55!important}
@@ -128,7 +126,7 @@
 .superman-wrap .sm-table{width:100%;margin:0;table-layout:auto;border-collapse:separate;border-spacing:0}
 .superman-wrap .sm-table thead th{background:#f8fafc!important;color:var(--sm-muted)!important;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px!important;border-bottom:1px solid var(--sm-border)!important;border-top:0!important;white-space:nowrap;vertical-align:middle}
 .superman-wrap .sm-table tbody td{padding:11px 12px!important;border-top:0!important;border-bottom:1px solid #f1f5f9;vertical-align:middle!important;font-size:13px;color:var(--sm-body);max-width:none;word-break:normal;overflow-wrap:anywhere}
-/* Undo the CRM-wide 3rd-column truncation inside Superman tables. */
+/* Long mapping values stay readable inside Superman tables. */
 .superman-wrap .sm-table td:nth-child(3){max-width:none;white-space:normal;overflow:visible;text-overflow:clip}
 .superman-wrap .sm-table tbody tr:hover td{background:#f8fafc}
 .superman-wrap .sm-table tbody tr:last-child td{border-bottom:0}

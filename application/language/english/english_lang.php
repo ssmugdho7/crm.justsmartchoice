@@ -4418,3 +4418,5 @@ $lang['sc_customer_files_removed'] = 'File removed from your portal.';
 $lang['sc_customer_files_link_removed'] = 'Link removed from your portal. The original file remains in Dropbox or Google Drive.';
 $lang['sc_customer_files_remove_link'] = 'Remove this link from your portal? The original file will remain in Dropbox or Google Drive.';
 $lang['sc_customer_files_link_saved'] = '%s link saved in your portal';
+$lang['sc_customer_toggle_navigation'] = 'Toggle customer navigation';
+$lang['sc_customer_account_menu'] = 'Account menu';

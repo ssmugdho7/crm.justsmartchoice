@@ -43,8 +43,16 @@ class Clients extends ClientsController
 
     public function announcement($id)
     {
-        $data['announcement'] = $this->announcements_model->get($id);
-        $data['title']        = $data['announcement']->name;
+        if (!ctype_digit((string) $id) || (int) $id < 1) {
+            show_404();
+        }
+
+        $data['announcement'] = $this->announcements_model->get($id, ['showtousers' => 1]);
+        if (!$data['announcement']) {
+            show_404();
+        }
+
+        $data['title'] = $data['announcement']->name;
         $this->data($data);
         $this->view('announcement');
         $this->layout();
@@ -477,7 +485,7 @@ class Clients extends ClientsController
                     'rel_type' => 'project',
                 ]);
 
-                if (total_rows('milestones', ['hide_from_customer' => 1, 'id' => $data['view_task']->milestone]) > 0) {
+                if (!$data['view_task'] || total_rows('milestones', ['hide_from_customer' => 1, 'id' => $data['view_task']->milestone]) > 0) {
                     show_404();
                 }
 
@@ -491,6 +499,9 @@ class Clients extends ClientsController
                     'addedfrom'             => get_contact_user_id(),
                     'is_added_from_contact' => 1,
                 ]);
+            if (!$data['task']) {
+                show_404();
+            }
         }
 
         $data['group']    = $group;
@@ -721,13 +732,14 @@ class Clients extends ClientsController
             redirect(site_url());
         }
 
-        $where = 'rel_id =' . get_client_user_id() . ' AND rel_type ="customer"';
+        $where = '(rel_id =' . get_client_user_id() . ' AND rel_type ="customer"';
 
         $client = $this->clients_model->get(get_client_user_id());
 
         if (!is_null($client->leadid)) {
             $where .= ' OR rel_type="lead" AND rel_id=' . $client->leadid;
         }
+        $where .= ')';
 
         if (get_option('exclude_proposal_from_client_area_with_draft_status') == 1) {
             $where .= ' AND status != 6';
@@ -908,7 +920,7 @@ class Clients extends ClientsController
         $to   = _d(date('Y-m-t'));
 
         if ($this->input->get('from') && $this->input->get('to')) {
-            if(!is_string($this->input->get('from')) || !is_string($this->input->get('from'))) {
+            if (!is_string($this->input->get('from')) || !is_string($this->input->get('to'))) {
                 redirect(site_url('clients/statement'));
             }
 
@@ -980,7 +992,7 @@ class Clients extends ClientsController
         $from = $this->input->get('from');
         $to   = $this->input->get('to');
 
-        if(!is_string($from) && !is_string($to)) {
+        if (!is_string($from) || !is_string($to)) {
             show_404();
         }
 

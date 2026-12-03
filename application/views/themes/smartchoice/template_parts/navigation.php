@@ -1,4 +1,28 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') or exit('No direct script access allowed');
+$scCurrentUrl = parse_url(current_full_url()) ?: [];
+$scCurrentPath = rtrim($scCurrentUrl['path'] ?? '', '/');
+$scHomePaths = [rtrim((string) parse_url(site_url(), PHP_URL_PATH), '/'), rtrim((string) parse_url(site_url('clients'), PHP_URL_PATH), '/')];
+// Keep list navigation active on its detail and creation routes.
+foreach (['project' => 'projects', 'ticket' => 'tickets', 'open_ticket' => 'tickets'] as $detail => $list) {
+    $prefix = rtrim((string) parse_url(site_url('clients/' . $detail), PHP_URL_PATH), '/');
+    if ($scCurrentPath === $prefix || strpos($scCurrentPath, $prefix . '/') === 0) {
+        $scCurrentPath = rtrim((string) parse_url(site_url('clients/' . $list), PHP_URL_PATH), '/');
+        break;
+    }
+}
+$scNavIsActive = static function ($href) use ($scCurrentUrl, $scCurrentPath, $scHomePaths) {
+    $target = parse_url($href);
+    if ($target === false || (isset($target['host']) && strcasecmp($target['host'], $scCurrentUrl['host'] ?? '') !== 0)) {
+        return false;
+    }
+    $path = rtrim($target['path'] ?? '', '/');
+    if (in_array($path, $scHomePaths, true)) {
+        return in_array($scCurrentPath, $scHomePaths, true);
+    }
+
+    return $path !== '' && ($scCurrentPath === $path || strpos($scCurrentPath, $path . '/') === 0);
+};
+?>
 <style id="smart-choice-client-navigation-fix">
 /* Apply the customer shortcut list before the header paints, including module links.
    Other destinations remain available to the customer sidebar script. */
@@ -18,8 +42,9 @@
             <a class="sc-mobile-back" href="<?= site_url('clients'); ?>" aria-label="<?= e(_l('go_back')); ?>" title="<?= e(_l('go_back')); ?>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
             <?php } ?>
             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
-                data-target="#theme-navbar-collapse" aria-expanded="false">
-                <span class="sr-only">Toggle navigation</span>
+                data-target="#theme-navbar-collapse" aria-expanded="false" aria-controls="theme-navbar-collapse"
+                aria-label="<?= e(_l('sc_customer_toggle_navigation')); ?>">
+                <span class="sr-only"><?= e(_l('sc_customer_toggle_navigation')); ?></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
@@ -30,11 +55,11 @@
         <div class="collapse navbar-collapse" id="theme-navbar-collapse">
             <ul class="nav navbar-nav navbar-right">
                 <?php hooks()->do_action('customers_navigation_start'); ?>
-                <?php foreach ($menu as $item_id => $item) { ?>
-                <li class="customers-nav-item-<?= e($item_id); ?><?= $item['href'] === current_full_url() ? ' active' : ''; ?>"
+                <?php foreach ($menu as $item_id => $item) { $scItemActive = $scNavIsActive($item['href']); ?>
+                <li class="customers-nav-item-<?= e($item_id); ?><?= $scItemActive ? ' active' : ''; ?>"
                     <?= _attributes_to_string($item['li_attributes'] ?? []); ?>>
                     <a href="<?= e($item['href']); ?>"
-                        <?= _attributes_to_string($item['href_attributes'] ?? []); ?>>
+                        <?= _attributes_to_string(array_merge($item['href_attributes'] ?? [], $scItemActive ? ['aria-current' => 'page'] : [])); ?>>
                         <?php
                      $portalIconMap = [
                          'home' => 'fa-solid fa-house', 'projects' => 'fa-solid fa-diagram-project',
@@ -55,10 +80,10 @@
                 <?php if (is_client_logged_in()) { ?>
                 <li class="dropdown customers-nav-item-profile">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
-                        aria-expanded="false" aria-label="Account menu">
+                        aria-expanded="false" aria-label="<?= e(_l('sc_customer_account_menu')); ?>">
                         <img src="<?= e(contact_profile_image_url($contact->id, 'thumb')); ?>
 " data-toggle="tooltip" data-title="<?= e($contact->firstname . ' ' . $contact->lastname); ?>"
-                            data-placement="bottom" class="client-profile-image-small">
+                            data-placement="bottom" class="client-profile-image-small" alt="">
                     </a>
                     <ul class="dropdown-menu animated fadeIn">
                         <li class="customers-nav-item-edit-profile">

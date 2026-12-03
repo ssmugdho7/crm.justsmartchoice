@@ -47,9 +47,9 @@ If something here disagrees with the code, the code wins: fix this guide in the 
 
    | Global rule (where) | Effect | Neutralise inside the wrapper (as Superman does) |
    |---|---|---|
-   | `.table td:nth-child(3){max-width:var(--superman-email-width,160px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}` (`superman.css`, "CRM-wide design controls" block) | Every table's 3rd column is cut to 160px | `.superman-wrap .sm-table td:nth-child(3){max-width:none;white-space:normal;overflow:visible;text-overflow:clip}` |
+   | `.admin .table td a[href^="mailto:"]` (`superman.css`, "CRM-wide design controls" block) | Email links follow the configured email width; other cells retain their module layout | Use the module table styles for long values; no column position is treated as email |
    | `document.querySelectorAll('.btn').forEach(b=>b.style.backgroundImage='none')` (the `smart_choice_module_standard.js` shipped in many modules, e.g. `modules/feedbacks/assets/js/`) | Gradient buttons lose their gradient | Use a **solid `background-color`**. Never use gradients on buttons |
-   | `.bg-gradient,.tw-bg-primary-600,.tw-bg-primary-700,[class*="gradient"]{color:#fff!important}` and `…:hover{color:#111!important}` (`superman.css`) | Any class containing "gradient" gets white text, then near-black on hover | Don't put "gradient" in your class names |
+   | Component foreground colors | Each component owns text contrast in every state | Use semantic button variants and check contrast in default, hover and focus states; no substring-based color overrides |
    | `html,body{max-width:100%;overflow-x:hidden}` (`assets/css/sc-crm-391.css`) | Horizontal overflow is **clipped, not scrollable**: content is silently cut off | Design for no overflow; test as in §9 |
    | `.dataTables_filter input:focus{…border-color:#9ca3af!important}` and `#wrapper .dataTables_filter .fb-search-single` (`sc-crm-391.css`) | Search fields use a single neutral border | Follow it (§2.6); don't add your own glow |
    | `body.app.admin #wrapper .panel-footer, … .modal .modal-footer{background:#fff!important;…border-top:1px solid #dce5e2}` (`modules/toast_master/assets/css/staff-mobile.css`) | Footers are forced white | Override only inside your wrapper and only when needed (Superman uses `#f8fafc` footers) |
@@ -577,7 +577,7 @@ Rules (Superman's `@media (max-width:767px)` block is the template):
 
 - Load module assets through hooks with a version query, like `superman.php`:
   ```php
-  define('SUPERMAN_ASSET_VERSION', '1.2.5-ui2');
+  define('SUPERMAN_ASSET_VERSION', '1.2.5-ui3');
   hooks()->add_action('app_admin_head', 'superman_head_assets');   // <link …superman.css?v=…>
   hooks()->add_action('app_admin_footer', 'superman_footer_assets'); // <script …superman.js?v=…>
   ```

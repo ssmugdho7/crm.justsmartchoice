@@ -15,7 +15,7 @@ define('SUPERMAN_MODULE_NAME', 'superman');
 define('SUPERMAN_VERSION', '1.2.7');
 define('SUPERMAN_PHP_COMPATIBILITY', '8.5');
 // Cache-buster for superman.css / superman.js; bump whenever the assets change.
-define('SUPERMAN_ASSET_VERSION', '1.2.5-ui2');
+define('SUPERMAN_ASSET_VERSION', '1.2.5-ui3');
 
 hooks()->add_action('admin_init', 'superman_admin_init');
 hooks()->add_action('app_admin_head', 'superman_head_assets');

@@ -1,0 +1,206 @@
+body.customers.scaf-client-quality { --scaf-client-primary:#047857; --scaf-client-primary-hover:#065f46; --scaf-client-on-primary:#ffffff; --scaf-client-focus:#059669; --scaf-client-text:#334155; }
+/* Authenticated Smart Choice / Perfex customers only. Navigation emits later inline CSS,
+   so the body marker and #wrapper deliberately outrank those legacy !important rules. */
+body.customers.scaf-client-quality #wrapper .panel_s,
+body.customers.scaf-client-quality #wrapper .panel,
+body.customers.scaf-client-quality #wrapper .panel-body {
+    min-width: 0;
+    overflow: visible !important;
+}
+
+body.customers.scaf-client-quality #wrapper .dataTables_wrapper {
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible !important;
+}
+
+/* Preserve the core DataTables register, headers, sorting and empty/child rows.
+   Only its table viewport scrolls; search, pagination and panel dropdowns stay outside. */
+body.customers.scaf-client-quality #wrapper .scaf-client-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.customers.scaf-client-quality #wrapper table.dt-table {
+    width: 100% !important;
+    table-layout: auto !important;
+}
+
+body.customers.scaf-client-quality #wrapper table.dt-table > thead > tr > th,
+body.customers.scaf-client-quality #wrapper table.dt-table > tbody > tr > td {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+body.customers.scaf-client-quality #wrapper table.dt-table .row-options {
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+}
+
+body.customers.scaf-client-quality #wrapper table.dt-table .row-options a {
+    display: inline-block;
+    padding-block: 6px;
+}
+
+body.customers.scaf-client-quality #wrapper .scaf-client-project-tabs,
+body.customers.scaf-client-quality #wrapper .scaf-client-project-tabs .horizontal-tabs {
+    min-width: 0;
+    max-width: 100%;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+body.customers.scaf-client-quality #wrapper .scaf-client-project-tabs .nav-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    position: static !important;
+    transform: none !important;
+    margin-inline: 0 !important;
+}
+
+body.customers.scaf-client-quality #wrapper .scaf-client-project-tabs .nav-tabs > li {
+    float: none !important;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.customers.scaf-client-quality #wrapper .scaf-client-project-tabs .nav-tabs > li > a {
+    min-height: 44px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+
+body.customers.scaf-client-quality #wrapper .scaf-client-project-tabs .scroller {
+    display: none !important;
+}
+
+body.customers.scaf-client-quality #wrapper .scaf-client-project-tabs .nav-tabs > li.active > a {
+    background-color: var(--scaf-client-primary) !important;
+    color: var(--scaf-client-on-primary) !important;
+}
+
+/* Keep semantic variants and existing actions; remove conflicting orange/blue primary fills. */
+body.customers.scaf-client-quality #wrapper .btn-primary,
+body.customers.scaf-client-quality #wrapper .btn-info,
+body.customers.scaf-client-quality #wrapper .btn-success {
+    background-image: none !important;
+    background-color: var(--scaf-client-primary) !important;
+    border-color: var(--scaf-client-primary) !important;
+    color: var(--scaf-client-on-primary) !important;
+}
+
+body.customers.scaf-client-quality #wrapper .btn-primary:hover,
+body.customers.scaf-client-quality #wrapper .btn-info:hover,
+body.customers.scaf-client-quality #wrapper .btn-success:hover {
+    background-color: var(--scaf-client-primary-hover) !important;
+    border-color: var(--scaf-client-primary-hover) !important;
+    color: var(--scaf-client-on-primary) !important;
+}
+
+body.customers.scaf-client-quality #wrapper .btn {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+body.customers.scaf-client-quality #wrapper a:focus-visible,
+body.customers.scaf-client-quality #wrapper button:focus-visible,
+body.customers.scaf-client-quality #wrapper .scaf-client-table-scroll:focus-visible,
+body.customers.scaf-client-quality .navbar.header a:focus-visible,
+body.customers.scaf-client-quality .navbar.header button:focus-visible {
+    outline: 2px solid var(--scaf-client-focus) !important;
+    outline-offset: 2px;
+}
+
+body.customers.scaf-client-quality .navbar.header > .container,
+body.customers.scaf-client-quality .navbar.header .navbar-header,
+body.customers.scaf-client-quality .navbar.header #theme-navbar-collapse {
+    min-width: 0 !important;
+}
+
+body.customers.scaf-client-quality .navbar.header .navbar-brand.logo {
+    min-width: 0 !important;
+    max-width: 100%;
+}
+
+body.customers.scaf-client-quality .navbar.header .navbar-brand.logo img {
+    max-width: min(230px, 55vw) !important;
+    transform: none !important;
+}
+
+body.customers.scaf-client-quality .navbar.header #theme-navbar-collapse > ul.nav > li {
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.customers.scaf-client-quality .navbar.header #theme-navbar-collapse > ul.nav > li > a {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+
+body.customers.scaf-client-quality .navbar.header #theme-navbar-collapse .dropdown-menu > li > a {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    color: var(--scaf-client-text) !important;
+}
+
+@media (max-width: 767px) {
+    /* Smart Choice has its own drawer and profile trigger; preserve that header. */
+    body.customers.scaf-client-quality.scaf-client-theme-perfex .navbar.header .navbar-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    body.customers.scaf-client-quality.scaf-client-theme-perfex .navbar.header #theme-navbar-collapse.collapsing {
+        display: block !important;
+    }
+
+    body.customers.scaf-client-quality.scaf-client-theme-perfex .navbar.header #theme-navbar-collapse > ul.nav > li > a {
+        min-height: 44px !important;
+    }
+
+    body.customers.scaf-client-quality #wrapper .dataTables_filter,
+    body.customers.scaf-client-quality #wrapper .dataTables_length {
+        float: none !important;
+        width: 100%;
+        text-align: start !important;
+    }
+
+    body.customers.scaf-client-quality #wrapper .dataTables_filter label {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+    }
+
+    body.customers.scaf-client-quality #wrapper .dataTables_filter input {
+        min-width: 0;
+        max-width: 100%;
+        flex: 1 1 140px;
+        margin-inline-start: 0;
+    }
+
+    body.customers.scaf-client-quality #wrapper .dataTables_info {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    body.customers.scaf-client-quality #wrapper .dataTables_paginate .pagination {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}

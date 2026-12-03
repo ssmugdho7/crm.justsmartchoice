@@ -4220,3 +4220,5 @@ $lang['sc_customer_files_removed'] = 'Archivo quitado de su portal.';
 $lang['sc_customer_files_link_removed'] = 'Enlace quitado de su portal. El archivo original permanece en Dropbox o Google Drive.';
 $lang['sc_customer_files_remove_link'] = '¿Quitar este enlace de su portal? El archivo original permanecerá en Dropbox o Google Drive.';
 $lang['sc_customer_files_link_saved'] = 'Enlace de %s guardado en su portal';
+$lang['sc_customer_toggle_navigation'] = 'Mostrar u ocultar la navegación de clientes';
+$lang['sc_customer_account_menu'] = 'Menú de cuenta';

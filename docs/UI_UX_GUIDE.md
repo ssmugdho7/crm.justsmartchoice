@@ -167,6 +167,12 @@ and the global rules in `assets/css/sc-crm-391.css`):
 
 Use Bootstrap 3's breakpoints (767/991/1199) in CSS; test at 1440, 768 and 390.
 
+Authenticated customer registers enhanced by `sc_admin_fixes/client_quality` retain
+table semantics on phones instead of the legacy card conversion. Keep headers aligned
+with their columns, use at least 88px per column, and scroll only the table viewport.
+Smart Choice's persistent customer shortcuts must be visible through 991px, matching
+the sidebar drawer breakpoint so tablet customers can open the full navigation.
+
 ---
 
 ## 3. Page anatomy

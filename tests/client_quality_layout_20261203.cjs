@@ -43,6 +43,9 @@ function visibleMetrics() {
 }
 
 async function isReachable(locator) {
+    // Center the target away from the fixed customer header. Minimal scrolling can
+    // leave an otherwise reachable cell underneath it and report false clipping.
+    await locator.evaluate(element => element.scrollIntoView({block: 'center', inline: 'center', behavior: 'instant'}));
     await locator.scrollIntoViewIfNeeded();
     return locator.evaluate(element => {
         const rect = element.getBoundingClientRect();
@@ -50,6 +53,19 @@ async function isReachable(locator) {
         const hit = document.elementFromPoint(x, y);
         return rect.width > 0 && rect.height > 0 && x >= 0 && x <= innerWidth && y >= 0 && y <= innerHeight && (hit === element || element.contains(hit));
     });
+}
+
+function formState(element) {
+    return {
+        action: element.getAttribute('action'),
+        method: element.getAttribute('method'),
+        enctype: element.enctype,
+        fields: [...element.elements].map(field => ({
+            tag: field.tagName, type: field.type, name: field.name,
+            value: field.value, disabled: field.disabled, checked: field.checked
+        })),
+        submitted: [...new FormData(element).entries()]
+    };
 }
 
 server.listen(0, '127.0.0.1', async () => {
@@ -85,7 +101,12 @@ server.listen(0, '127.0.0.1', async () => {
                     assert.equal(after.rowActionVisibility, 'visible');
                     assert.equal(await page.locator('.table-proposals thead th').count(), 7, 'Custom field and original headers preserved');
                     assert.equal(await page.locator('.table-proposals').evaluate(el => getComputedStyle(el).display), 'table', 'No unlabeled mobile cards');
-                    const form = await page.locator('#sentinel').evaluate(el => el.outerHTML);
+                    assert.ok(await page.locator('.table-proposals thead th').evaluateAll(cells => cells.every(cell => cell.getBoundingClientRect().width >= 88)), 'Columns stay readable at every viewport');
+                    assert.ok(await page.locator('.table-proposals').evaluate(table => {
+                        const headers = [...table.querySelectorAll('thead th')];
+                        return [...table.querySelector('tbody tr').cells].every((cell, index) => Math.abs(cell.getBoundingClientRect().left - headers[index].getBoundingClientRect().left) < 1);
+                    }), 'Headers align with their data columns');
+                    const form = await page.locator('#sentinel').evaluate(formState);
                     const actions = await page.locator('.table-contacts .row-options a').evaluateAll(links => links.map(a => a.outerHTML));
                     const region = page.locator('.scaf-client-table-scroll').first();
                     assert.ok(await region.getAttribute('aria-label'), 'Keyboard scroll region reuses translated headers');
@@ -113,8 +134,12 @@ server.listen(0, '127.0.0.1', async () => {
                         await page.keyboard.press('Escape');
                         assert.equal(await page.locator('#wrapper.sc-portal-open').count(), 0, 'Existing drawer closes with Escape');
                     }
-                    assert.equal(await page.locator('#sentinel').evaluate(el => el.outerHTML), form, 'Forms and CSRF untouched');
+                    assert.deepEqual(await page.locator('#sentinel').evaluate(formState), form, 'Form destination, fields and submitted CSRF untouched');
                     assert.deepEqual(await page.locator('.table-contacts .row-options a').evaluateAll(links => links.map(a => a.outerHTML)), actions, 'Original action URLs/classes retained');
+                    await page.evaluate(() => {
+                        document.querySelectorAll('.scaf-client-table-scroll').forEach(region => { region.scrollLeft = 0; });
+                        window.scrollTo({top: 0, behavior: 'instant'});
+                    });
                     await page.screenshot({path: path.join(evidence, `${theme}-${width}-${locale}.png`), fullPage: true});
                     await page.goto(base + '/' + query + '&state=empty');
                     await page.locator('.table-proposals .dataTables_empty').waitFor();

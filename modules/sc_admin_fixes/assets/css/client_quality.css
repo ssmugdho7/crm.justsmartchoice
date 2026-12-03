@@ -33,6 +33,7 @@ body.customers.scaf-client-quality #wrapper table.dt-table > thead > tr > th,
 body.customers.scaf-client-quality #wrapper table.dt-table > tbody > tr > td {
     white-space: normal !important;
     overflow-wrap: anywhere;
+    min-width: 88px;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
@@ -157,7 +158,81 @@ body.customers.scaf-client-quality .navbar.header #theme-navbar-collapse .dropdo
     color: var(--scaf-client-text) !important;
 }
 
+/* The drawer activates at 991px; its persistent opener must share that breakpoint. */
+@media (min-width: 768px) and (max-width: 991px) {
+    body.customers.scaf-client-quality #wrapper.sc-portal-layout {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    body.customers.scaf-client-quality #wrapper .sc-portal-mobile-nav {
+        display: flex;
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 1030;
+        background: #fff;
+        border-top: 1px solid var(--portal-border);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -3px 12px rgba(0, 0, 0, .05);
+    }
+
+    body.customers.scaf-client-quality #wrapper .sc-portal-mobile-nav > a,
+    body.customers.scaf-client-quality #wrapper .sc-portal-mobile-nav > button {
+        flex: 1;
+        min-width: 0;
+        min-height: 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 11px;
+        color: var(--scaf-client-text);
+        background: none;
+        border: 0;
+        text-decoration: none;
+    }
+
+    body.customers.scaf-client-quality #wrapper .sc-portal-mobile-nav i { font-size: 18px; }
+    body.customers.scaf-client-quality #wrapper .sc-portal-mobile-nav [aria-current="page"] {
+        color: var(--scaf-client-primary);
+        background: #ecfdf5;
+        border-radius: 6px;
+        font-weight: 700;
+    }
+}
+
 @media (max-width: 767px) {
+    /* Keep registers as tables inside their scroll region. The legacy card rules
+       otherwise split headers from their columns despite the table-only wrapper. */
+    body.customers.scaf-client-quality #wrapper table.dt-table {
+        display: table !important;
+        min-width: 640px;
+    }
+
+    body.customers.scaf-client-quality #wrapper table.dt-table > thead {
+        display: table-header-group !important;
+    }
+
+    body.customers.scaf-client-quality #wrapper table.dt-table > tbody {
+        display: table-row-group !important;
+    }
+
+    body.customers.scaf-client-quality #wrapper table.dt-table > thead > tr,
+    body.customers.scaf-client-quality #wrapper table.dt-table > tbody > tr {
+        display: table-row !important;
+    }
+
+    body.customers.scaf-client-quality #wrapper table.dt-table > thead > tr > th,
+    body.customers.scaf-client-quality #wrapper table.dt-table > tbody > tr > td {
+        display: table-cell !important;
+        vertical-align: top;
+    }
+
+    body.customers.scaf-client-quality #wrapper table.dt-table > tbody > tr > td[data-label]::before {
+        content: none !important;
+    }
+
     /* Smart Choice has its own drawer and profile trigger; preserve that header. */
     body.customers.scaf-client-quality.scaf-client-theme-perfex .navbar.header .navbar-toggle {
         min-width: 44px;

@@ -16,12 +16,31 @@ if (!defined('APP_DISABLE_CRON_LOCK')) {
 }
 hooks()->add_action('admin_init', 'reminder_module_init_menu_items');
 hooks()->add_action('admin_init', 'reminder_permissions');
-hooks()->add_action('admin_init', 'reminder_module_activation_hook');
+hooks()->add_action('admin_init', 'reminder_maybe_run_schema_checks');
 hooks()->add_filter('staff_reminder_merge_fields', 'reminder_send_with_subject', 10, 2);
 hooks()->add_action('after_cron_run', 'contact_reminder_send');
 hooks()->add_action('after_cron_run', 'lead_reminder_send');
 hooks()->add_action('admin_init', 'reminder_init_menu_items');
-hooks()->add_action('admin_init', 'add_total_amount_field');
+
+/**
+ * install.php and add_total_amount_field() are idempotent schema/template checks.
+ * They used to run on every admin request (including two ALTER TABLE statements).
+ * Run them only when install.php changes, and at most once a day otherwise, so
+ * missing columns/templates are still repaired automatically.
+ */
+function reminder_maybe_run_schema_checks()
+{
+    $installFile = __DIR__ . '/install.php';
+    $signature   = (is_file($installFile) ? md5_file($installFile) : 'none') . '|' . date('Y-m-d');
+
+    if (get_option('reminder_schema_checked') === $signature) {
+        return;
+    }
+
+    reminder_module_activation_hook();
+    add_total_amount_field();
+    update_option('reminder_schema_checked', $signature);
+}
 
 function reminder_init_menu_items()
 {

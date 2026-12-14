@@ -136,7 +136,27 @@ function smart_choice_links_admin_init()
         ]);
     }
 
-    smart_choice_links_ensure_database();
+    smart_choice_links_maybe_ensure_database();
+}
+
+/**
+ * smart_choice_links_ensure_database() runs ~27 queries (16 SHOW COLUMNS, option
+ * checks, an option UPDATE and import checks). Run it fully only when this file
+ * changes, and at most once a day otherwise; the cheap "re-seed when no active
+ * links" check still runs on every request as before.
+ */
+function smart_choice_links_maybe_ensure_database()
+{
+    $signature = SMART_CHOICE_LINKS_VERSION . '|' . md5_file(__FILE__) . '|' . date('Y-m-d');
+
+    if (get_option('smart_choice_links_db_checked') !== $signature) {
+        smart_choice_links_ensure_database();
+        update_option('smart_choice_links_db_checked', $signature);
+
+        return;
+    }
+
+    smart_choice_links_seed_active_shortcuts_if_empty();
 }
 
 function smart_choice_links_admin_head()

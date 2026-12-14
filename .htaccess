@@ -16,6 +16,16 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# Browser caching for static files whose URL carries a file-mtime version
+# (?v=1795796450, ?v=2.3.2-1792564979, &mtime=1795789882). A changed file gets a
+# new URL, so these can be cached for a year without revalidation. Static files
+# without such a version keep the server's default (heuristic) caching.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /(^|&)(v|ver|mtime)=[^&]*[0-9]{10}/"
+    </FilesMatch>
+</IfModule>
+
 # php -- BEGIN cPanel-generated handler, do not edit
 # Set the “ea-php83” package as the default “PHP” programming language.
 <IfModule mime_module>

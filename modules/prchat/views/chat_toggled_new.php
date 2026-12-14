@@ -79,7 +79,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                      }">
           <div class="user-avatar-wrap">
             <img :src="getUserAvatar(user)" :alt="sanitizeAttr(user.firstname + ' ' + user.lastname)"
-              class="user-avatar">
+              class="user-avatar" loading="lazy" decoding="async">
             <span class="status-indicator avatar-status" :class="user.status"></span>
             <span v-if="user.unreadCount > 0" class="unread-badge">{{ user.unreadCount }}</span>
           </div>
@@ -431,7 +431,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                 offline: user.status === 'offline'
               }"
               @click="selectedHistoryUserId = user.staffid; onHistoryUserChange()">
-              <img :src="getUserAvatar(user)" class="history-user-avatar" :alt="user.firstname">
+              <img :src="getUserAvatar(user)" class="history-user-avatar" :alt="user.firstname" loading="lazy" decoding="async">
               <div class="history-user-meta">
                 <span class="history-user-name">{{ user.firstname }} {{ user.lastname }}</span>
                 <span class="history-user-role">{{ user.role }}</span>
@@ -644,7 +644,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
             @click="toggleUserSelection(user.staffid)">
             <input type="checkbox" :checked="selectedUsersForForward.includes(user.staffid)"
               class="forward-user-checkbox">
-            <img :src="getUserAvatar(user)" :alt="user.firstname" class="forward-user-avatar">
+            <img :src="getUserAvatar(user)" :alt="user.firstname" class="forward-user-avatar" loading="lazy" decoding="async">
             <span>{{ user.firstname }} {{ user.lastname }}</span>
           </div>
         </div>

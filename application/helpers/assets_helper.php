@@ -56,9 +56,11 @@ function _init_admin_assets()
     // Javascript
     $CI->app_scripts->add('vendor-js', 'assets/builds/vendor-admin.js');
 
-    // Keep legacy admin modules compatible with the bundled vendor assets.
-    $CI->app_scripts->add('jquery-js', 'assets/plugins/jquery/jquery.min.js', 'admin', ['vendor-js']);
-    $CI->app_scripts->add('jquery-migrate-js', 'assets/plugins/jquery/jquery-migrate.' . (ENVIRONMENT === 'production' ? 'min.' : '') . 'js', 'admin', ['jquery-js']);
+    // vendor-admin.js already bundles jQuery 3.1.1, and csrf_jquery_token() in
+    // general_helper.php makes window.$ read-only once it is set. A second
+    // assets/plugins/jquery/jquery.min.js could never replace it: it only threw
+    // "Cannot assign to read only property '$'" on every admin page.
+    $CI->app_scripts->add('jquery-migrate-js', 'assets/plugins/jquery/jquery-migrate.' . (ENVIRONMENT === 'production' ? 'min.' : '') . 'js', 'admin', ['vendor-js']);
 
     add_datatables_js_assets();
     add_moment_js_assets();

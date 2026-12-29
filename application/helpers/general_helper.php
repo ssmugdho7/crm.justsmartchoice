@@ -1160,7 +1160,7 @@ if (! function_exists('previous_url')) {
      */
     function previous_url()
     {
-        return get_instance()->session->userdata('_prev_url');
+        return smartchoice_opened_ahead() ?? get_instance()->session->userdata('_prev_url');
     }
 }
 

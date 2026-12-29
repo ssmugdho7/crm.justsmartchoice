@@ -267,7 +267,7 @@
 <script src="<?php echo base_url('assets/plugins/Chart.js/Chart.min.js'); ?>"></script>
 
 <!-- Specific report scripts -->
-<script src="<?php echo module_dir_url('appointly', 'assets/js/reports.js'); ?>?v=<?= time(); ?>"></script>
+<script src="<?php echo module_dir_url('appointly', 'assets/js/reports.js'); ?>?v=<?= filemtime(module_dir_path('appointly', 'assets/js/reports.js')); ?>"></script>
 
 <script>
     // Pass data to charts

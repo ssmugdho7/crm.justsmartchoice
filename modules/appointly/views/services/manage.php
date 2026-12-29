@@ -58,7 +58,7 @@
         appointly_service_in_use_warning: "<?php echo addslashes(_l('appointly_service_in_use_warning')); ?>"
     };
 </script>
-<script src="<?= module_dir_url('appointly', 'assets/js/services.js'); ?>?v=<?= time(); ?>"></script>
+<script src="<?= module_dir_url('appointly', 'assets/js/services.js'); ?>?v=<?= filemtime(module_dir_path('appointly', 'assets/js/services.js')); ?>"></script>
 
 <style>
     .toggleActive {

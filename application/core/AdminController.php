@@ -30,7 +30,7 @@ class AdminController extends App_Controller
             redirect(admin_url('authentication'));
         }
 
-        if ($this->uri->segment(3) != 'notifications_check'
+        if (!smartchoice_is_loading_ahead() && $this->uri->segment(3) != 'notifications_check'
             && !in_array(strtolower($this->router->fetch_class() . '/' . $this->router->fetch_method()), [
                 'smart_choice_ui/active_time_heartbeat',
                 'reminders/due',

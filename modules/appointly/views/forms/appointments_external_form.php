@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </script>
     <?php endif; ?>
 
-    <script src="<?= module_dir_url('appointly', 'assets/js/helpers/appointly_helpers.js'); ?>?v=<?= time(); ?>"></script>
+    <script src="<?= module_dir_url('appointly', 'assets/js/helpers/appointly_helpers.js'); ?>?v=<?= filemtime(module_dir_path('appointly', 'assets/js/helpers/appointly_helpers.js')); ?>"></script>
 
     <?php require('modules/appointly/assets/js/appointments_external_form_js.php'); ?>
 

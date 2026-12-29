@@ -231,4 +231,4 @@
         $('#primary_provider').data('current', '<?php echo $service->primary_provider; ?>');
     <?php endif; ?>
 </script>
-<script src="<?php echo module_dir_url('appointly') ?>assets/js/services.js?v=<?= time(); ?>"></script>
+<script src="<?php echo module_dir_url('appointly') ?>assets/js/services.js?v=<?= filemtime(module_dir_path('appointly', 'assets/js/services.js')); ?>"></script>

@@ -2959,7 +2959,7 @@ $is24Hour_client = get_option('time_format') == '24';
 <?php require('modules/prchat/assets/module_includes/image_paste.php'); ?>
 
 <!-- Reaction Picker -->
-<script src="<?= module_dir_url('prchat', 'assets/js/reaction-picker.js?v=' . time()); ?>"></script>
+<script src="<?= module_dir_url('prchat', 'assets/js/reaction-picker.js?v=' . filemtime(module_dir_path('prchat', 'assets/js/reaction-picker.js'))); ?>"></script>
 <script>
   (function() {
     "use strict";
@@ -3181,7 +3181,7 @@ $is24Hour_client = get_option('time_format') == '24';
   }
 </style>
 
-<script src="<?= module_dir_url('prchat', 'assets/js/voice-recorder.js?v=' . time()); ?>"></script>
+<script src="<?= module_dir_url('prchat', 'assets/js/voice-recorder.js?v=' . filemtime(module_dir_path('prchat', 'assets/js/voice-recorder.js'))); ?>"></script>
 <script>
   (function() {
     if (typeof PrchatVoiceRecorder === 'undefined' || !PrchatVoiceRecorder.isSupported()) return;
@@ -3301,8 +3301,8 @@ $is24Hour_client = get_option('time_format') == '24';
 </script>
 
 <?php if (get_option('chat_client_calls_enabled') == '1'): ?>
-  <script src="<?= module_dir_url('prchat', 'assets/js/calls/media-manager.js?v=' . time()); ?>"></script>
-  <script src="<?= module_dir_url('prchat', 'assets/js/calls/call-ui.js?v=' . time()); ?>"></script>
-  <script src="<?= module_dir_url('prchat', 'assets/js/calls/call-manager.js?v=' . time()); ?>"></script>
-  <script src="<?= module_dir_url('prchat', 'assets/js/calls/signaling-client.js?v=' . time()); ?>"></script>
+  <script src="<?= module_dir_url('prchat', 'assets/js/calls/media-manager.js?v=' . filemtime(module_dir_path('prchat', 'assets/js/calls/media-manager.js'))); ?>"></script>
+  <script src="<?= module_dir_url('prchat', 'assets/js/calls/call-ui.js?v=' . filemtime(module_dir_path('prchat', 'assets/js/calls/call-ui.js'))); ?>"></script>
+  <script src="<?= module_dir_url('prchat', 'assets/js/calls/call-manager.js?v=' . filemtime(module_dir_path('prchat', 'assets/js/calls/call-manager.js'))); ?>"></script>
+  <script src="<?= module_dir_url('prchat', 'assets/js/calls/signaling-client.js?v=' . filemtime(module_dir_path('prchat', 'assets/js/calls/signaling-client.js'))); ?>"></script>
 <?php endif; ?>

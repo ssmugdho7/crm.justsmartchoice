@@ -585,7 +585,7 @@ init_tail(); ?>
 <script src="<?= module_dir_url(
                     'appointly',
                     'assets/js/helpers/appointly_helpers.js'
-                ) ?>?v=<?= time(); ?>"></script>
+                ) ?>?v=<?= filemtime(module_dir_path('appointly', 'assets/js/helpers/appointly_helpers.js')); ?>"></script>
 
 <!-- Include JavaScript for handling form submission -->
 <?php

@@ -598,6 +598,14 @@ Rules (Superman's `@media (max-width:767px)` block is the template):
   Font Awesome (`fa fa-*`, plus `fa-solid` in newer modules), Tailwind `tw-` utilities from the core build.
 - Keep module JS in an IIFE with no globals except a deliberate namespace (`window.SCAF`,
   `window.SCDelete`, `window.SCTour`).
+- Never use `time()` as the version: the file is then downloaded again on every click, and the page waits for it.
+
+### Pages that react at once
+
+`smart_choice_fast_pages_helper.php` and `assets/js|css/sc-fast-pages.*` cover every page: a click shows a line at the
+top, a menu click also the next page's name and shape, and the browser loads the likely next page while the pointer rests
+on its link. `smartchoice_pages_ahead()` lists the pages it may load ahead. Add a page only when opening it changes
+nothing (no read marks, no view counters, no files made).
 
 ---
 

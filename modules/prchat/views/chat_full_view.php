@@ -5044,7 +5044,7 @@
       }
     });
   </script>
-  <script src="<?= base_url('modules/prchat/assets/js/reaction-picker.js?v=' . time()); ?>"></script>
+  <script src="<?= base_url('modules/prchat/assets/js/reaction-picker.js?v=' . filemtime(module_dir_path('prchat', 'assets/js/reaction-picker.js'))); ?>"></script>
   <script>
     (function() {
       "use strict";

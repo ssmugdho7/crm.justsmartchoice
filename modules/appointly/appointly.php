@@ -77,7 +77,7 @@ if (! function_exists('appointly_head_components')) {
 if (! function_exists('appointly_footer_components')) {
     function appointly_footer_components()
     {
-        echo '<script src="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/js/global.js?v=' . time()) . '" type="text/javascript"></script>';
+        echo '<script src="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/js/global.js?v=' . filemtime(module_dir_path(APPOINTLY_MODULE_NAME, 'assets/js/global.js'))) . '" type="text/javascript"></script>';
     }
 }
 
@@ -736,7 +736,7 @@ if (! function_exists('appointly_add_filters_js')) {
         $CI = &get_instance();
 
         // Load core script for debugging control
-        echo '<script src="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/js/appointly-core.js') . '?v=' . time() . '"></script>';
+        echo '<script src="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/js/appointly-core.js') . '?v=' . filemtime(module_dir_path(APPOINTLY_MODULE_NAME, 'assets/js/appointly-core.js')) . '"></script>';
 
         // Load enhanced calendar tooltips on dashboard and calendar pages
         if (
@@ -745,14 +745,14 @@ if (! function_exists('appointly_add_filters_js')) {
             strpos($CI->uri->uri_string(), 'appointly/appointments') !== false
         ) {
             // Load tooltip CSS
-            echo '<link rel="stylesheet" href="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/css/appointly_calendar_tooltips.css') . '?v=' . time() . '">';
+            echo '<link rel="stylesheet" href="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/css/appointly_calendar_tooltips.css') . '?v=' . filemtime(module_dir_path(APPOINTLY_MODULE_NAME, 'assets/css/appointly_calendar_tooltips.css')) . '">';
 
             // Load tooltip JavaScript
-            echo '<script src="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/js/appointly_calendar_tooltips.js') . '?v=' . time() . '"></script>';
+            echo '<script src="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/js/appointly_calendar_tooltips.js') . '?v=' . filemtime(module_dir_path(APPOINTLY_MODULE_NAME, 'assets/js/appointly_calendar_tooltips.js')) . '"></script>';
         }
 
         if (strpos($CI->uri->uri_string(), 'appointly/appointments') !== false) {
-            echo '<script src="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/js/appointly_filters.js') . '?v=' . time() . '"></script>';
+            echo '<script src="' . module_dir_url(APPOINTLY_MODULE_NAME, 'assets/js/appointly_filters.js') . '?v=' . filemtime(module_dir_path(APPOINTLY_MODULE_NAME, 'assets/js/appointly_filters.js')) . '"></script>';
         }
     }
 }

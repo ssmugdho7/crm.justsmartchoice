@@ -4,6 +4,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once __DIR__ . '/smart_choice_numbering_helper.php';
 require_once __DIR__ . '/smart_choice_admin_theme_helper.php';
+require_once __DIR__ . '/smart_choice_fast_pages_helper.php';
 hooks()->add_filter('admin_body_class', 'smartchoice_admin_theme_body');
 hooks()->add_action('admin_init', 'smartchoice_admin_theme_menu');
 

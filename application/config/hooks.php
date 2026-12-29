@@ -103,7 +103,7 @@ $hook['post_controller'] = function () {
         }
 
         if ($remember) {
-            get_instance()->session->set_userdata('_prev_url', $currentUrl);
+            smartchoice_remember_page($currentUrl);
         }
     }
 };

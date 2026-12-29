@@ -119,7 +119,7 @@ function table_manage_include_footer_static_assets()
     <script> var tm_dt_lang_table = '". _l('table_manage_custom_table_table') ."'; </script>
     <script> var tm_dt_lang_export = '". _l('table_manage_custom_table_export') ."'; </script>
     
-    <script src='" . base_url("modules/table_manage/assets/table_manage_theme.js?v=".time()) ."'></script> ";
+    <script src='" . base_url("modules/table_manage/assets/table_manage_theme.js?v=".filemtime(__DIR__ . "/assets/table_manage_theme.js")) ."'></script> ";
 
 
 

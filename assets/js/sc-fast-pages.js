@@ -1,6 +1,7 @@
 /**
  * A click on a link shows at once that something happens: a line at the top, and for the menu the next page's
- * name and shape. The page itself follows from the server. Nothing is loaded or changed here.
+ * name and shape. The page itself follows from the server. And the connection to the server stays open while
+ * somebody is working. Nothing is changed here.
  */
 (function () {
   'use strict';
@@ -90,4 +91,49 @@
   });
   window.addEventListener('pageshow', function (event) { if (event.persisted) back(); });
   window.addEventListener('keydown', function (event) { if (event.key === 'Escape') back(); });
+
+  /*
+   * The hosting closes a connection after five quiet seconds, and a new one costs more than half a second at the
+   * next click. So while somebody is here, a file of two letters is fetched whenever nearly four seconds went by
+   * without an answer. No PHP runs for it.
+   */
+  var PING = document.currentScript && new URL('../ping.txt', document.currentScript.src);
+  var QUIET = 3800;
+  // Nothing moved, typed or touched for this long: the person is reading, or away.
+  var AWAY = 60000;
+  var answered = 0, there = 0, next = 0;
+
+  function plan(wait) {
+    clearTimeout(next);
+    next = setTimeout(knock, wait);
+  }
+  function knock() {
+    if (document.hidden || !navigator.onLine || Date.now() - there > AWAY) return;
+    var quiet = Date.now() - answered;
+    if (quiet < QUIET - 100) return plan(QUIET - quiet);
+    answered = Date.now();
+    // With the sign-in cookie, like the pages: the browser would open a connection of its own for it otherwise.
+    fetch(PING, { cache: 'no-store', credentials: 'same-origin' }).then(function (answer) { return answer.text(); })
+      .then(function () { plan(QUIET); }, function () { plan(QUIET * 4); });
+  }
+  function seen() {
+    var now = Date.now();
+    if (now - there < 500) return;
+    there = now;
+    // Back after a break: the connection is opened now, before the first click.
+    if (now - answered > QUIET) knock();
+  }
+  if (PING && PING.origin === location.origin && window.fetch && window.PerformanceObserver && !(navigator.connection && navigator.connection.saveData)) {
+    // Every answer counts, whoever asked for it. What came out of the browser's own memory does not.
+    new PerformanceObserver(function (list) {
+      if (!list.getEntries().some(function (entry) { return entry.transferSize > 0 && entry.name.indexOf(location.origin) === 0; })) return;
+      answered = Date.now();
+      plan(QUIET);
+    }).observe({ type: 'resource' });
+    ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel', 'focus'].forEach(function (name) {
+      window.addEventListener(name, seen, { passive: true, capture: true });
+    });
+    document.addEventListener('visibilitychange', seen);
+    seen();
+  }
 }());
